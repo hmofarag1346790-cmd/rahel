@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راحل - المنصة الموحدة للنقل والمواصلات</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+
+</head>
+
+<body class="home-page">
+
+    <div id="msg-box"></div>
+
+    <nav class="w-full bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+
+                <div class="flex items-center space-x-reverse space-x-8 lg:gap-10">
+
+                    <a href="index.html" class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                        <div class="bg-blue-600 p-1 rounded-lg">
+                            <img src="logo.png" alt="Logo" class="w-10 h-10 object-contain">
+                        </div>
+                        <span class="text-2xl font-black text-blue-600">راحل</span>
+                    </a>
+
+                    <div class="hidden md:flex items-center space-x-reverse space-x-6">
+                        <a asp-controller="Home" asp-action="Index" class="text-gray-700 hover:text-blue-600 font-bold px-3 py-2 transition border-b-2 border-transparent hover:border-blue-600">
+                            الرئيسية
+                        </a>
+
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('train')"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            القطارات
+                        </a>
+
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('bus')"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            أتوبيسات
+                        </a>
+
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('car')"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            سيارات ملاكي
+                        </a>
+
+                        <a asp-controller="Home" asp-action="DriverLogin"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            انضم كسائق
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-reverse space-x-4">
+                    <a asp-controller="Home" asp-action="Login" class="bg-[#2563eb] text-white px-6 py-2.5 rounded-xl font-bold hover:bg-[#1d4ed8] shadow-sm hover:shadow-lg transition-all duration-300">
+                        تسجيل دخول
+                    </a>
+                    <a asp-controller="Home" asp-action="CreateAccount" class="bg-[#2563eb] text-white px-6 py-2.5 rounded-xl font-bold hover:bg-[#1d4ed8] shadow-sm hover:shadow-lg transition-all duration-300">
+                        إنشاء حساب
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-gray-600 hover:text-blue-600 focus:outline-none p-2 border-2 border-gray-100 rounded-xl transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 right-0 bg-white border-t border-gray-100 shadow-xl z-50">
+                <div class="flex flex-col px-4 py-4 space-y-3">
+                    <a asp-controller="Home" asp-action="Index" class="text-gray-700 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">الرئيسية</a>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('train'); document.getElementById('mobile-menu').classList.add('hidden')" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">القطارات</a>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('bus'); document.getElementById('mobile-menu').classList.add('hidden')" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">أتوبيسات</a>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('car'); document.getElementById('mobile-menu').classList.add('hidden')" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">سيارات ملاكي</a>
+                    <a asp-controller="Home" asp-action="DriverLogin" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">انضم كسائق</a>
+                    <hr class="border-gray-100 my-2">
+                    <a asp-controller="Home" asp-action="Login" class="text-center bg-blue-50 text-blue-600 px-6 py-3 rounded-xl font-bold hover:bg-blue-100 transition-all">تسجيل دخول</a>
+                    <a asp-controller="Home" asp-action="CreateAccount" class="text-center bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-sm">إنشاء حساب</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+    <header class="relative text-white py-24 md:py-32 px-4 transition-all duration-500" id="booking-section">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=2069" class="w-full h-full object-cover" alt="Background">
+            <div class="absolute inset-0 hero-gradient-overlay"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">احجز رحلتك لأي مكان في مصر</h1>
+            <p id="hero-desc" class="text-lg md:text-xl opacity-90 mb-12 font-medium max-w-2xl mx-auto">
+                بنجمعلك كل طرق المواصلات في شاشة واحدة.. قارن واحجز في ثواني بضمان وأمان
+            </p>
+
+            <div id="search-form-container" class="hidden search-appear bg-white p-6 md:p-10 rounded-[3rem] shadow-2xl text-gray-800 border border-white/20 text-right max-w-5xl mx-auto relative z-20">
+                <div class="mb-8 flex justify-start">
+                    <span id="current-mode-label" class="bg-blue-50 text-blue-700 px-6 py-2 rounded-full text-sm font-black flex items-center gap-2"></span>
+                </div>
+                <div id="dynamic-form-content"></div>
+            </div>
+
+            <div id="start-button-container" class="block mt-10">
+                <a href="#categories-anchor" class="bg-blue-600 text-white px-10 py-4 rounded-2xl font-black text-lg hover:bg-blue-700 transition-all shadow-xl inline-block">
+                    ابدأ رحلتك الآن
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div id="categories-anchor"></div>
+
+    <section class="max-w-7xl mx-auto py-20 px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-black text-gray-800 mb-4">اختر وسيلة المواصلات</h2>
+            <div class="w-20 h-1.5 bg-blue-600 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div onclick="updateSearchFields('train')" id="card-train" class="bg-white p-10 rounded-[3rem] shadow-sm text-center card-hover border-b-8 border-blue-600">
+                <div class="w-24 h-24 bg-blue-50 rounded-3xl flex items-center justify-center mx-auto mb-8"><i class="fas fa-train text-4xl text-blue-600"></i></div>
+                <h3 class="text-2xl font-black mb-4">القطارات</h3>
+                <p class="text-gray-500 mb-8 font-medium">مواعيد قطارات السكة الحديد (مكيفة، روسي، تالجو)</p>
+                <span class="text-blue-600 font-black">احجز مقعدك<i class="fas fa-arrow-left text-xs mr-2"></i></span>
+            </div>
+
+            <div onclick="updateSearchFields('bus')" id="card-bus" class="bg-white p-10 rounded-[3rem] shadow-sm text-center card-hover border-b-8 border-emerald-500">
+                <div class="w-24 h-24 bg-emerald-50 rounded-3xl flex items-center justify-center mx-auto mb-8"><i class="fas fa-bus text-4xl text-emerald-500"></i></div>
+                <h3 class="text-2xl font-black mb-4">شركات الأتوبيس</h3>
+                <p class="text-gray-500 mb-8 font-medium">جوباص، بلو باص، وسوبر جيت في مكان واحد</p>
+                <span class="text-emerald-500 font-black">استعرض الشركات<i class="fas fa-arrow-left text-xs mr-2"></i></span>
+            </div>
+
+            <div onclick="updateSearchFields('car')" id="card-car" class="bg-white p-10 rounded-[3rem] shadow-sm text-center card-hover border-b-8 border-red-500">
+                <div class="w-24 h-24 bg-red-50 rounded-3xl flex items-center justify-center mx-auto mb-8"><i class="fas fa-car text-4xl text-red-500"></i></div>
+                <h3 class="text-2xl font-black mb-4">سيارات خاصة</h3>
+                <p class="text-gray-500 mb-8 font-medium">سافر مع أصحاب العربيات الملاكي بأمان ووفر تكاليفك</p>
+                <span class="text-red-500 font-black">اطلب رحلتك<i class="fas fa-arrow-left text-xs mr-2"></i></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-4 mb-20">
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col md:flex-row">
+
+            <div class="bg-blue-600 text-white p-8 md:w-1/3 flex flex-col justify-center items-center text-center">
+                <h3 class="text-2xl font-bold mb-4">هل أنت سائق؟</h3>
+                <p class="text-sm opacity-90 mb-6 leading-relaxed">سجل بياناتك، ارفع صورة البطاقة والرخصة وابدأ في استقبال طلبات الحجز وزود دخلك مع "راحل".</p>
+                <a asp-controller="Home" asp-action="DriverRegister"
+                   class="bg-white text-blue-600 px-8 py-2 rounded-xl font-bold hover:bg-gray-100 transition inline-block">
+                    سجل بياناتك الآن
+                </a>
+            </div>
+
+            <div class="p-8 md:w-2/3 flex flex-col justify-center bg-white">
+                <h3 class="text-2xl font-bold mb-6 text-right">ليه تحجز مع "راحل"؟</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 justify-start flex-row-reverse">
+                        <span class="text-right">تأمين كامل على بيانات السائقين والركاب</span>
+                        <span class="bg-green-100 text-green-600 p-1 rounded-full text-xs">✓</span>
+                    </li>
+                    <li class="flex items-center gap-3 justify-start flex-row-reverse">
+                        <span class="text-right">دفع كاش أو إلكتروني (فوري، محفظة إلكترونية)</span>
+                        <span class="bg-green-100 text-green-600 p-1 rounded-full text-xs">✓</span>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gradient-to-b from-[#0f172a] to-[#020617] text-white pt-16 pb-8 px-6">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+
+                <div>
+                    <div class="flex items-center gap-3 mb-4 cursor-pointer">
+
+                        <div class="bg-blue-600 p-2 rounded-xl shadow-lg flex items-center justify-center">
+                            <img src="logo.png" alt="logo" class="w-6 h-6 object-contain">
+                        </div>
+
+                        <span class="text-2xl font-black tracking-wide">راحل</span>
+                    </div>
+
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        المنصة الأولى في مصر التي تجمع كافة وسائل النقل في مكان واحد لتسهيل تجربة سفرك بضمان وأمان سافر مع راحل.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-blue-400 font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">عن راحل</a></li>
+                        <li><a href="#" class="hover:text-white transition">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="hover:text-white transition">سياسة الخصوصية</a></li>
+                        <li><a href="#" class="hover:text-white transition">شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-blue-400 font-bold mb-4">خدماتنا</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li> <a href="index.html#booking-section" onclick="updateSearchFields('train')">حجز القطارات</a></li>
+                        <li> <a href="index.html#booking-section" onclick="updateSearchFields('bus')">أتوبيسات</a></li>
+                        <li><a href="index.html#booking-section" onclick="updateSearchFields('car')">السيارات الملاكي</a></li>
+
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-blue-400 font-bold mb-4">تواصل معنا</h4>
+
+                    <div class="flex gap-3 mb-4">
+                        <a href="https://www.facebook.com/amr.mohammed.502959?locale=ar_AR" class="bg-gray-800 p-3 rounded-full hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/qr/FZHM6QXH5QPJB1" class="bg-gray-800 p-3 rounded-full hover:bg-green-500 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://x.com/home" class="bg-gray-800 p-3 rounded-full hover:bg-blue-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+
+                    <p class="text-gray-400 text-sm">📧american9lss@gmail.com</p>
+                    <p class="text-gray-400 text-sm">📞 01064503810</p>
+                </div>
+
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-xs">
+                © 2026 جميع الحقوق محفوظة لمنصة راحل
+            </div>
+
+        </div>
+    </footer>
+
+    <div id="map-modal" class="fixed inset-0 z-[9999] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-[2rem] w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col transform scale-95 transition-transform duration-300 h-[85vh] sm:h-[70vh]" id="map-modal-content">
+            <div class="p-4 sm:p-5 bg-white border-b border-gray-100 flex justify-between items-center z-10 shadow-sm relative">
+                <h3 class="font-black text-xl text-gray-800" id="map-modal-title">تحديد الموقع على الخريطة</h3>
+                <button onclick="closeMap()" class="w-10 h-10 bg-gray-100 rounded-full text-gray-500 hover:text-red-500 hover:bg-red-50 transition-colors flex items-center justify-center">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="relative w-full flex-grow bg-gray-100">
+                <div id="leaflet-map" class="w-full h-full"></div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-full z-[400] pointer-events-none flex flex-col items-center">
+                    <div class="bg-black text-white px-3 py-1 rounded-full text-xs font-bold mb-1 shadow-md" id="map-pin-label">حرك الخريطة</div>
+                    <i class="fas fa-map-marker-alt text-[45px] text-black drop-shadow-md"></i>
+                    <div class="w-2 h-1.5 bg-black/30 rounded-[100%] absolute bottom-[-2px] blur-[1px]"></div>
+                </div>
+                <button onclick="locateMe()" class="absolute bottom-6 right-6 z-[400] bg-white w-12 h-12 rounded-full shadow-lg border border-gray-200 flex items-center justify-center text-blue-600 hover:bg-blue-50 transition-colors">
+                    <i class="fas fa-crosshairs text-xl"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 bg-white z-10 shadow-[0_-10px_20px_rgba(0,0,0,0.05)] flex flex-col gap-4">
+                <div class="flex items-start gap-4 bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                        <i class="fas fa-map-pin text-blue-600 text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xs font-bold text-gray-400 mb-1">العنوان المحدد:</span>
+                        <span class="text-sm sm:text-base font-bold text-gray-800 leading-snug" id="map-address-text">جاري قراءة الموقع...</span>
+                    </div>
+                </div>
+                <button onclick="confirmMapLocation()" class="w-full bg-black text-white font-black py-4 rounded-2xl hover:bg-gray-800 transition-all shadow-lg active:scale-95 flex justify-center items-center gap-2">
+                    تأكيد الموقع <i class="fas fa-check"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/site.js"></script>
+
+</body>
+</html>

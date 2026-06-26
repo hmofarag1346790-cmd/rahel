@@ -1,0 +1,367 @@
+﻿@model راحل.DTOs.LoginDto
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | راحِل</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        // إعدادات Tailwind لتخصيص الألوان والخطوط
+        tailwind.config = {
+        theme: {
+        extend: {
+        fontFamily: { sans: ['Cairo', 'sans-serif'] },
+        colors: {
+        primary: '#1d4ed8',
+        accent: '#10b981',
+        dark: '#1f2937'
+        }
+        }
+        }
+        }
+    </script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+
+</head>
+
+<body class="antialiased">
+
+    <nav class="w-full bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+
+                <div class="flex items-center space-x-reverse space-x-8 lg:gap-10">
+
+                    <a asp-controller="Home" asp-action="Index" class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                        <div class="bg-blue-600 p-1 rounded-lg">
+                            <img src="logo.png" alt="Logo" class="w-10 h-10 object-contain">
+                        </div>
+                        <span class="text-2xl font-black text-blue-600">راحل</span>
+                    </a>
+
+                    <div class="hidden md:flex items-center space-x-reverse space-x-6">
+                        <a asp-controller="Home" asp-action="Index" class="text-gray-700 hover:text-blue-600 font-bold px-3 py-2 transition border-b-2 border-transparent hover:border-blue-600">
+                            الرئيسية
+                        </a>
+
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('train')"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            القطارات
+                        </a>
+
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('bus')"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            أتوبيسات
+                        </a>
+
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('car')"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            سيارات ملاكي
+                        </a>
+
+                        <a asp-controller="Home" asp-action="DriverLogin"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            انضم كسائق
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-reverse space-x-4">
+                    <a asp-controller="Home" asp-action="Login" class="bg-[#2563eb] text-white px-6 py-2.5 rounded-xl font-bold hover:bg-[#1d4ed8] shadow-sm hover:shadow-lg transition-all duration-300">
+                        تسجيل دخول
+                    </a>
+                    <a asp-controller="Home" asp-action="CreateAccount" class="bg-[#2563eb] text-white px-6 py-2.5 rounded-xl font-bold hover:bg-[#1d4ed8] shadow-sm hover:shadow-lg transition-all duration-300">
+                        إنشاء حساب
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-gray-600 hover:text-blue-600 focus:outline-none p-2 border-2 border-gray-100 rounded-xl transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 right-0 bg-white border-t border-gray-100 shadow-xl z-50">
+                <div class="flex flex-col px-4 py-4 space-y-3">
+                    <a asp-controller="Home" asp-action="Index" class="text-gray-700 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">الرئيسية</a>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('train'); document.getElementById('mobile-menu').classList.add('hidden')" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">القطارات</a>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('bus'); document.getElementById('mobile-menu').classList.add('hidden')" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">أتوبيسات</a>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('car'); document.getElementById('mobile-menu').classList.add('hidden')" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">سيارات ملاكي</a>
+                    <a asp-controller="Home" asp-action="DriverLogin" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">انضم كسائق</a>
+                    <hr class="border-gray-100 my-2">
+                    <a asp-controller="Home" asp-action="Login" class="text-center bg-blue-50 text-blue-600 px-6 py-3 rounded-xl font-bold hover:bg-blue-100 transition-all">تسجيل دخول</a>
+                    <a asp-controller="Home" asp-action="CreateAccount" class="text-center bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-sm">إنشاء حساب</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="auth-bg">
+        <div class="glass-card">
+            <div class="text-center mb-6">
+                <a asp-controller="Home" asp-action="Index" class="inline-flex items-center justify-center bg-primary text-white p-3.5 rounded-2xl shadow-xl mb-4 hover:rotate-12 transition-transform duration-300">
+                    <i data-lucide="navigation" class="w-7 h-7"></i>
+                </a>
+                <h1 class="text-3xl font-black text-gray-800 tracking-tight">مرحباً بك مجدداً</h1>
+                <p class="text-gray-500 mt-2 font-medium">اختر نوع الحساب لتسجيل الدخول</p>
+            </div>
+
+            <div class="flex rounded-2xl border border-gray-200 bg-gray-50 p-1 mb-6 gap-1">
+                <button id="tabUser" onclick="switchTab('user')"
+                        class="tab-btn flex-1 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2 bg-white text-primary shadow-sm">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                    <span>مستخدم</span>
+                </button>
+                <button id="tabAdmin" onclick="switchTab('admin')"
+                        class="tab-btn flex-1 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2 text-gray-500 hover:text-gray-700">
+                    <i data-lucide="shield" class="w-4 h-4"></i>
+                    <span>مدير النظام</span>
+                </button>
+            </div>
+
+            <div id="userPanel">
+                <form asp-controller="Register_AND_Login" asp-action="Login" method="post" id="loginForm" class="space-y-5">
+                    <div class="space-y-1.5 text-right">
+                        <label class="block text-sm font-bold text-gray-600 pr-1">البريد الإلكتروني</label>
+                        <div class="input-focus flex items-center bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3.5 transition-all duration-200">
+                            <i data-lucide="mail" class="w-5 h-5 text-gray-400 ml-3"></i>
+                            <input asp-for="Email" type="email" required placeholder="example@mail.com"
+                                   class="bg-transparent w-full font-semibold focus:outline-none text-gray-700 placeholder:text-gray-300 text-left" dir="ltr">
+                        </div>
+                    </div>
+                    <div class="space-y-1.5 text-right">
+                        <label class="block text-sm font-bold text-gray-600 pr-1">كلمة المرور</label>
+                        <div class="input-focus flex items-center bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3.5 transition-all duration-200">
+                            <i data-lucide="lock" class="w-5 h-5 text-gray-400 ml-3"></i>
+                            <input asp-for="Password" type="password" id="passwordField" required placeholder="••••••••"
+                                   class="bg-transparent w-full font-semibold focus:outline-none text-gray-700 placeholder:text-gray-300 text-left" dir="ltr">
+                            <button type="button" onclick="togglePassword()" class="text-gray-400 hover:text-primary mr-2">
+                                <i data-lucide="eye" id="eyeIcon" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-sm font-bold">
+                        <label class="flex items-center gap-2 text-gray-500 cursor-pointer group">
+                            <input type="checkbox" name="RememberMe" value="true" class="custom-checkbox w-5 h-5 rounded-lg border-gray-300 text-primary focus:ring-primary cursor-pointer appearance-none bg-gray-100 checked:bg-primary transition-all">
+                            <span class="group-hover:text-primary transition-colors">تذكرني</span>
+                        </label>
+                        <a href="/Home/ForgotPassword?type=user"
+                           class="text-primary hover:text-blue-700 transition-colors">
+                            نسيت كلمة المرور؟
+                        </a>
+                    </div>
+                    <button type="submit" id="submitBtn" class="w-full bg-primary text-white py-4 rounded-2xl font-black text-lg shadow-lg shadow-blue-900/20 hover:bg-blue-700 hover:-translate-y-1 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2">
+                        <span>دخول</span>
+                        <i data-lucide="log-in" class="w-5 h-5"></i>
+                    </button>
+                    <div class="relative flex items-center py-2">
+                        <div class="flex-grow border-t border-gray-200"></div>
+                        <span class="flex-shrink mx-4 text-gray-400 text-xs font-bold uppercase tracking-widest">أو</span>
+                        <div class="flex-grow border-t border-gray-200"></div>
+                    </div>
+                    <button type="button" id="googleLoginBtn" class="w-full flex items-center justify-center py-3.5 border-2 border-gray-100 rounded-2xl hover:bg-gray-50 transition-colors gap-3 font-bold text-gray-600">
+                        <img src="https://www.gstatic.com/images/branding/product/1x/googleg_48dp.png" class="w-5 h-5" alt="Google">
+                        <span>متابعة باستخدام جوجل</span>
+                    </button>
+                    <div class="text-center pt-2">
+                        <p class="text-gray-500 font-bold">
+                            ليس لديك حساب؟
+                            <a asp-controller="Home" asp-action="CreateAccount" class="text-accent hover:text-emerald-600 transition-colors border-b-2 border-accent/20 hover:border-accent">سجل مجاناً</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <div id="adminPanel" class="hidden">
+                <div class="flex items-center gap-4 bg-blue-50 border border-blue-100 rounded-2xl p-4 mb-5">
+                    <div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-white text-2xl font-black flex-shrink-0">م</div>
+                    <div>
+                        <div class="font-black text-gray-800 text-base">محمود ابراهيم</div>
+                        <div class="text-sm text-gray-500 font-semibold">مدير النظام · Admin</div>
+                        <div class="text-xs text-blue-500 font-bold mt-0.5">mahmoud.ibrahim@rahal.com</div>
+                    </div>
+                </div>
+
+                <form asp-controller="Register_AND_LoginController" asp-action="LoginDto" method="post" id="adminLoginForm" class="space-y-5">
+                    <div class="space-y-1.5 text-right">
+                        <label class="block text-sm font-bold text-gray-600 pr-1">البريد الإلكتروني</label>
+                        <div class="input-focus flex items-center bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3.5 transition-all duration-200">
+                            <i data-lucide="mail" class="w-5 h-5 text-gray-400 ml-3"></i>
+                            <input asp-for="Email" type="email" id="adminEmail" required placeholder="mahmoud.ibrahim@rahal.com"
+                                   class="bg-transparent w-full font-semibold focus:outline-none text-gray-700 placeholder:text-gray-300 text-left" dir="ltr">
+                        </div>
+                    </div>
+                    <div class="space-y-1.5 text-right">
+                        <label class="block text-sm font-bold text-gray-600 pr-1">كلمة المرور</label>
+                        <div class="input-focus flex items-center bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3.5 transition-all duration-200">
+                            <i data-lucide="lock" class="w-5 h-5 text-gray-400 ml-3"></i>
+                            <input asp-for="Password" type="password" id="adminPassword" required placeholder="••••••••"
+                                   class="bg-transparent w-full font-semibold focus:outline-none text-gray-700 placeholder:text-gray-300 text-left" dir="ltr">
+                            <button type="button" onclick="toggleAdminPassword()" class="text-gray-400 hover:text-primary mr-2">
+                                <i data-lucide="eye" id="adminEyeIcon" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="adminError" class="hidden bg-red-50 border border-red-200 text-red-600 text-sm font-bold rounded-2xl px-4 py-3 text-center">
+                        ❌ البريد الإلكتروني أو كلمة المرور غير صحيحة
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-l from-blue-700 to-primary text-white py-4 rounded-2xl font-black text-lg shadow-lg shadow-blue-900/20 hover:from-blue-800 hover:to-blue-700 hover:-translate-y-1 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        <span>دخول لوحة التحكم</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="mt-6 text-center">
+                <a asp-controller="Home" asp-action="Index" class="inline-flex items-center gap-2 text-gray-400 hover:text-primary font-bold text-sm transition-all">
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    العودة إلى الصفحة الرئيسية
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gradient-to-b from-[#0f172a] to-[#020617] text-white pt-16 pb-8 px-6">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+
+                <div>
+                    <div class="flex items-center gap-3 mb-4 cursor-pointer">
+                        <div class="bg-blue-600 p-2 rounded-xl shadow-lg flex items-center justify-center">
+                            <img src="logo.png" alt="logo" class="w-6 h-6 object-contain">
+                        </div>
+                        <span class="text-2xl font-black tracking-wide">راحل</span>
+                    </div>
+
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        المنصة الأولى في مصر التي تجمع كافة وسائل النقل في مكان واحد لتسهيل تجربة سفرك بضمان وأمان سافر مع راحل.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-blue-400 font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">عن راحل</a></li>
+                        <li><a href="#" class="hover:text-white transition">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="hover:text-white transition">سياسة الخصوصية</a></li>
+                        <li><a href="#" class="hover:text-white transition">شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-blue-400 font-bold mb-4">خدماتنا</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li> <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('train')">حجز القطارات</a></li>
+                        <li> <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('bus')">أتوبيسات</a></li>
+                        <li> <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('car')">السيارات الملاكي</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-blue-400 font-bold mb-4">تواصل معنا</h4>
+
+                    <div class="flex gap-3 mb-4">
+                        <a href="https://www.facebook.com/amr.mohammed.502959?locale=ar_AR" class="bg-gray-800 p-3 rounded-full hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/qr/FZHM6QXH5QPJB1" class="bg-gray-800 p-3 rounded-full hover:bg-green-500 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://x.com/home" class="bg-gray-800 p-3 rounded-full hover:bg-blue-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+
+                    <p class="text-gray-400 text-sm">📧american9lss@gmail.com</p>
+                    <p class="text-gray-400 text-sm">📞 01064503810</p>
+                </div>
+
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-xs">
+                © 2026 جميع الحقوق محفوظة لمنصة راحل
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ═══════════════════════════════════════
+        //  ملاحظة: دالة handleAdminLogin لم تعد تستخدم لأننا قمنا بربط النموذج
+        //  بالكنترولر مباشرة (Server-Side) لتحقيق الأمان والموثوقية، لكن
+        //  باقي الدوال (التبويبات وإظهار الباسورد) تعمل بنجاح.
+        // ═══════════════════════════════════════
+
+        // تبديل التبويبات
+        function switchTab(tab) {
+        const userPanel = document.getElementById('userPanel');
+        const adminPanel = document.getElementById('adminPanel');
+        const tabUser = document.getElementById('tabUser');
+        const tabAdmin = document.getElementById('tabAdmin');
+
+        if (tab === 'user') {
+        userPanel.classList.remove('hidden');
+        adminPanel.classList.add('hidden');
+        tabUser.classList.add('bg-white', 'text-primary', 'shadow-sm');
+        tabUser.classList.remove('text-gray-500');
+        tabAdmin.classList.remove('bg-white', 'text-primary', 'shadow-sm');
+        tabAdmin.classList.add('text-gray-500');
+        } else {
+        adminPanel.classList.remove('hidden');
+        userPanel.classList.add('hidden');
+        tabAdmin.classList.add('bg-white', 'text-primary', 'shadow-sm');
+        tabAdmin.classList.remove('text-gray-500');
+        tabUser.classList.remove('bg-white', 'text-primary', 'shadow-sm');
+        tabUser.classList.add('text-gray-500');
+        }
+        // إعادة رسم أيقونات Lucide بعد التبديل
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // إظهار/إخفاء كلمة مرور المستخدم
+        function togglePassword() {
+        const field = document.getElementById('passwordField');
+        const icon = document.getElementById('eyeIcon');
+        if (field.type === 'password') {
+        field.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+        } else {
+        field.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+        }
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // إظهار/إخفاء كلمة مرور المدير
+        function toggleAdminPassword() {
+        const field = document.getElementById('adminPassword');
+        const icon = document.getElementById('adminEyeIcon');
+        if (field.type === 'password') {
+        field.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+        } else {
+        field.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+        }
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+    </script>
+
+</body>
+</html>

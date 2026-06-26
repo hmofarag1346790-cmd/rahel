@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Account Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+        font-family: 'Google Sans', Roboto, Arial, sans-serif;
+        background-color: #202124; /* Dark background matching Google's dark theme */
+        color: #e8eaed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        }
+
+        .menu-container {
+        background-color: #2b2d31; /* Slightly lighter gray for the menu */
+        border-radius: 24px;
+        width: 380px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        position: relative;
+        }
+
+        /* Profile Ring Colors */
+        .profile-ring {
+        position: relative;
+        display: inline-block;
+        border-radius: 50%;
+        padding: 4px; /* Space for the ring */
+        background: conic-gradient( #ea4335 0deg 90deg, /* Red */
+        #4285f4 90deg 180deg, /* Blue */
+        #34a853 180deg 270deg, /* Green */
+        #fbbc04 270deg 360deg /* Yellow */
+        );
+        }
+
+        .profile-ring-inner {
+        background-color: #2b2d31; /* Match menu background */
+        border-radius: 50%;
+        padding: 4px; /* Gap between colored ring and image */
+        }
+
+        .camera-badge {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        background-color: #3c4043;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 2px solid #2b2d31;
+        cursor: pointer;
+        }
+
+        .camera-badge:hover {
+        background-color: #4a4d51;
+        }
+
+        .btn-outline {
+        border: 1px solid #5f6368;
+        color: #8ab4f8; /* Google Blue for links in dark mode */
+        border-radius: 20px;
+        padding: 8px 16px;
+        font-weight: 500;
+        transition: background-color 0.2s;
+        }
+
+        .btn-outline:hover {
+        background-color: rgba(138, 180, 248, 0.08); /* Faint blue hover */
+        }
+
+        .action-row {
+        background-color: #1e1f22; /* Darker background for bottom actions */
+        border-radius: 16px;
+        margin: 0 16px 16px 16px;
+        display: flex;
+        }
+
+        .action-btn {
+        flex: 1;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #e8eaed;
+        font-weight: 500;
+        transition: background-color 0.2s;
+        cursor: pointer;
+        }
+
+        .action-btn:hover {
+        background-color: #303134;
+        }
+
+        .action-btn:first-child {
+        border-top-right-radius: 16px;
+        border-bottom-right-radius: 16px;
+        border-left: 1px solid #3c4043;
+        }
+
+        .action-btn:last-child {
+        border-top-left-radius: 16px;
+        border-bottom-left-radius: 16px;
+        }
+
+        .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        padding: 16px;
+        font-size: 12px;
+        color: #9aa0a6;
+        }
+
+        .footer-links a {
+        color: inherit;
+        text-decoration: none;
+        }
+
+        .footer-links a:hover {
+        background-color: #3c4043;
+        border-radius: 4px;
+        }
+
+        .close-btn {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        color: #9aa0a6;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        }
+
+        .close-btn:hover {
+        background-color: #3c4043;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+
+        <!-- Close Button -->
+        <div class="close-btn" onclick="closeMenu()">
+            <i class="fas fa-times text-xl"></i>
+        </div>
+
+        <!-- Header -->
+        <div class="text-center pt-5 pb-2">
+            <span id="user-email-display" class="text-sm font-medium tracking-wide">american9lss@gmail.com</span>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="flex flex-col items-center mt-6 mb-4">
+
+            <div class="profile-ring">
+                <div class="profile-ring-inner">
+                    <!-- Placeholder image -->
+                    <img id="user-avatar-display" src="https://placehold.co/80x80/3c4043/e8eaed?text=A" alt="Profile Picture" class="w-20 h-20 rounded-full object-cover">
+                </div>
+                <!-- Camera Badge -->
+                <div class="camera-badge" title="تغيير صورة الملف الشخصي">
+                    <i class="fas fa-camera text-xs"></i>
+                </div>
+            </div>
+
+            <h1 class="text-2xl mt-4 mb-3" style="font-family: Arial, sans-serif;">مرحبًا "<span id="user-name-display">Amr</span>"</h1>
+
+            <button class="btn-outline text-sm">
+                إدارة حسابك على Google
+            </button>
+        </div>
+
+        <!-- Action Buttons (Add Account / Sign Out) -->
+        <div class="action-row mt-8">
+            <div class="action-btn" onclick="addAccount()">
+                <i class="fas fa-plus"></i>
+                <span>إضافة حساب</span>
+            </div>
+            <div class="action-btn" onclick="signOut()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>الخروج</span>
+            </div>
+        </div>
+
+        <!-- Footer Links -->
+        <div class="footer-links">
+            <a href="#" class="px-2 py-1">سياسة الخصوصية</a>
+            <span>•</span>
+            <a href="#" class="px-2 py-1">بنود الخدمة</a>
+        </div>
+
+    </div>
+
+    <script>
+        // --- دالة جديدة لتحديث بيانات المستخدم ديناميكياً ---
+        function updateUserData(name, email, avatarUrl) {
+        document.getElementById('user-name-display').innerText = name;
+        document.getElementById('user-email-display').innerText = email;
+
+        if (avatarUrl) {
+        document.getElementById('user-avatar-display').src = avatarUrl;
+        } else {
+        // إذا لم تكن هناك صورة، نعرض الحرف الأول من الاسم
+        const firstLetter = name.charAt(0).toUpperCase();
+        document.getElementById('user-avatar-display').src = `https://placehold.co/80x80/3c4043/e8eaed?text=${firstLetter}`;
+        }
+        }
+
+        // محاكاة لعملية تسجيل دخول مستخدم جديد (للتجربة فقط)
+        // يمكنك إزالة التعليق عن السطر التالي لرؤية كيف يتغير الاسم تلقائياً
+        // updateUserData('محمود', 'mahmoud@example.com', '');
+
+        // --- باقي الأكواد الموجودة ---
+        function closeMenu() {
+        const menu = document.querySelector('.menu-container');
+        menu.style.opacity = '0';
+        menu.style.transform = 'scale(0.95)';
+        menu.style.transition = 'all 0.2s ease-out';
+        setTimeout(() => {
+        menu.style.display = 'none';
+        }, 200);
+
+        // Re-show after a short delay for demonstration purposes
+        setTimeout(() => {
+        menu.style.display = 'block';
+        void menu.offsetWidth;
+        menu.style.opacity = '1';
+        menu.style.transform = 'scale(1)';
+        }, 1000);
+        }
+
+        function addAccount() {
+        console.log("تم النقر على إضافة حساب");
+        }
+
+        function signOut() {
+        console.log("تم النقر على تسجيل الخروج");
+        }
+    </script>
+</body>
+</html>

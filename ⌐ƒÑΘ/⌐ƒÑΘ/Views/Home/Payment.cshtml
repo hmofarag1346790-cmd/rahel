@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد الحجز والدفع | راحِل</title>
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="home-page">
+
+    <!-- ... existing code ... -->
+
+    <nav class="w-full bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+
+                <!-- القسم الأيمن -->
+                <div class="flex items-center space-x-reverse space-x-8 lg:gap-10">
+
+                    <!-- اللوجو -->
+                    <a href="index.html" class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                        <div class="bg-blue-600 p-1 rounded-lg">
+                            <img src="logo.png" alt="Logo" class="w-10 h-10 object-contain">
+                        </div>
+                        <span class="text-2xl font-black text-blue-600">راحل</span>
+                    </a>
+
+                    <!-- الروابط (للكمبيوتر فقط) -->
+                    <div class="hidden md:flex items-center space-x-reverse space-x-6">
+                        <a asp-controller="Home" asp-action="Index" class="text-gray-700 hover:text-blue-600 font-bold px-3 py-2 transition border-b-2 border-transparent hover:border-blue-600">
+                            الرئيسية
+                        </a>
+
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('train')"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            القطارات
+                        </a>
+
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('bus')"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            أتوبيسات
+                        </a>
+
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('car')"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            سيارات ملاكي
+                        </a>
+
+                        <a asp-controller="Home" asp-action="DriverLogin"
+                           class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 transition">
+                            انضم كسائق
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-reverse space-x-4">
+                    <a asp-controller="Home" asp-action="Login" class="bg-[#2563eb] text-white px-6 py-2.5 rounded-xl font-bold hover:bg-[#1d4ed8] shadow-sm hover:shadow-lg transition-all duration-300">
+                        تسجيل دخول
+                    </a>
+                    <a asp-controller="Home" asp-action="CreateAccount" class="bg-[#2563eb] text-white px-6 py-2.5 rounded-xl font-bold hover:bg-[#1d4ed8] shadow-sm hover:shadow-lg transition-all duration-300">
+                        إنشاء حساب
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-gray-600 hover:text-blue-600 focus:outline-none p-2 border-2 border-gray-100 rounded-xl transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 right-0 bg-white border-t border-gray-100 shadow-xl z-50">
+                <div class="flex flex-col px-4 py-4 space-y-3">
+                    <a asp-controller="Home" asp-action="Index" class="text-gray-700 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">الرئيسية</a>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('train'); document.getElementById('mobile-menu').classList.add('hidden')" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">القطارات</a>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('bus'); document.getElementById('mobile-menu').classList.add('hidden')" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">أتوبيسات</a>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="booking-section" onclick="updateSearchFields('car'); document.getElementById('mobile-menu').classList.add('hidden')" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">سيارات ملاكي</a>
+                    <a asp-controller="Home" asp-action="DriverLogin" class="text-gray-600 hover:text-blue-600 font-bold px-3 py-2 rounded-lg hover:bg-blue-50 transition">انضم كسائق</a>
+                    <hr class="border-gray-100 my-2">
+                    <a asp-controller="Home" asp-action="Login" class="text-center bg-blue-50 text-blue-600 px-6 py-3 rounded-xl font-bold hover:bg-blue-100 transition-all">تسجيل دخول</a>
+                    <a asp-controller="Home" asp-action="CreateAccount" class="text-center bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-sm">إنشاء حساب</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+    <!-- ... existing code ... -->
+
+    <div class="hero-bg text-white pb-36 pt-20 px-6 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">مراجعة بيانات التذكرة</h1>
+            <p class="text-blue-100 text-lg md:text-xl font-medium opacity-90">يرجى إدخال بيانات جميع المسافرين بدقة قبل إتمام الدفع</p>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 -mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-20 mb-20">
+
+        <div class="lg:col-span-8 space-y-8">
+            <div id="passengers-container" class="space-y-8"></div>
+
+            <div class="bg-white p-8 md:p-12 rounded-[3.5rem] shadow-2xl shadow-blue-900/5 border border-gray-100">
+                <div class="flex items-center gap-4 mb-10 border-b pb-6">
+                    <div class="bg-emerald-50 p-3 rounded-2xl text-emerald-600">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-gray-800">طريقة الدفع الإلكتروني</h2>
+                        <p class="text-gray-400 font-bold text-sm">اختر الوسيلة المناسبة لإتمام عملية الحجز</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+                    <label class="payment-option cursor-pointer group">
+                        <input type="radio" name="payment" value="vfcash" checked onchange="updatePaymentUI()" class="hidden">
+                        <div class="border-4 border-gray-50 p-8 rounded-[3rem] text-center transition-all flex flex-col items-center hover:border-blue-100 bg-gray-50/50">
+                            <div class="bg-red-600 p-4 rounded-3xl mb-4 shadow-lg">
+                                <i data-lucide="smartphone" class="text-white w-8 h-8"></i>
+                            </div>
+                            <p class="font-black text-gray-800 text-xl">فودافون كاش</p>
+                        </div>
+                    </label>
+
+                    <label class="payment-option cursor-pointer group">
+                        <input type="radio" name="payment" value="card" onchange="updatePaymentUI()" class="hidden">
+                        <div class="border-4 border-gray-50 p-8 rounded-[3rem] text-center transition-all flex flex-col items-center hover:border-blue-100 bg-gray-50/50">
+                            <div class="bg-blue-600 p-4 rounded-3xl mb-4 shadow-lg">
+                                <i data-lucide="credit-card" class="text-white w-8 h-8"></i>
+                            </div>
+                            <p class="font-black text-gray-800 text-xl">بطاقة بنكية</p>
+                        </div>
+                    </label>
+                </div>
+
+                <div id="vfcash-info-box" class="bg-red-50 border-2 border-red-100 p-8 rounded-[3rem] space-y-6">
+                    <div class="flex items-center gap-3 text-red-700">
+                        <i data-lucide="info" class="w-6 h-6 shrink-0"></i>
+                        <p class="font-black text-lg">تحويل محفظة إلكترونية:</p>
+                    </div>
+                    <div class="bg-white/70 p-6 rounded-2xl border border-red-200 text-center">
+                        <p class="text-gray-600 font-bold mb-1">الرقم المعتمد للتحويل:</p>
+                        <p class="text-3xl font-black text-red-600 font-mono-custom tracking-widest" style="font-family: monospace;">01024558900</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-black text-red-900 mr-2 uppercase">رقم المحفظة التي حولت منها (11 رقم) <span class="text-red-500">*</span></label>
+                            <input type="text" id="vfcash-sender" maxlength="11" inputmode="numeric" class="w-full p-5 rounded-3xl border-2 border-white focus:border-red-400 outline-none font-bold text-xl tracking-widest shadow-inner" placeholder="010XXXXXXXX">
+                            <p id="error-vfcash" class="error-msg" style="display:none; color:#ef4444; font-size:12px; margin-top:5px; font-weight:bold;">أدخل رقم المحفظة المكون من 11 رقم بشكل صحيح</p>
+                        </div>
+
+                        <div class="space-y-2 mt-4">
+                            <label class="text-sm font-black text-red-900 mr-2 uppercase">صورة إيصال التحويل <span class="text-red-500">*</span></label>
+
+                            <div id="receipt-upload-zone" class="border-2 border-dashed border-red-300 bg-white/60 p-6 rounded-3xl text-center cursor-pointer hover:bg-white transition-colors relative">
+                                <input type="file" id="vfcash-receipt" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+
+                                <div id="receipt-placeholder" class="flex flex-col items-center gap-3">
+                                    <div class="bg-red-100 p-4 rounded-full text-red-600">
+                                        <i data-lucide="upload-cloud" class="w-8 h-8"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">اضغط هنا أو اسحب صورة الإيصال</p>
+                                        <p class="text-xs text-gray-500 mt-1">يجب أن تكون الصورة واضحة وتتضمن رقم العملية</p>
+                                    </div>
+                                </div>
+
+                                <div id="receipt-preview-area" class="hidden flex flex-col items-center gap-4 relative z-20 pointer-events-none">
+                                    <img id="receipt-img" src="" alt="إيصال التحويل" class="h-32 object-contain rounded-xl border border-gray-200 shadow-sm">
+                                    <div id="receipt-status-msg" class="flex items-center gap-2 font-bold px-4 py-2 rounded-full"></div>
+                                </div>
+                            </div>
+                            <p id="error-receipt" class="error-msg" style="display:none; color:#ef4444; font-size:12px; margin-top:5px; font-weight:bold;">يرجى رفع صورة إيصال التحويل والانتظار حتى اكتمال التحقق المبدئي</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="card-details-form" class="bg-blue-50 border-2 border-blue-100 p-8 rounded-[3.5rem] space-y-6" style="display:none;">
+                    <div class="space-y-2">
+                        <label class="text-xs font-black text-blue-900 mr-2 uppercase tracking-widest">رقم البطاقة البنكية (16 رقم)</label>
+                        <input type="text" id="cardNumber" maxlength="16" inputmode="numeric" class="w-full p-5 rounded-2xl border-2 border-white focus:border-blue-500 outline-none font-bold text-xl tracking-[4px] shadow-inner" placeholder="0000000000000000">
+                        <p id="error-card" class="error-msg text-xs" style="display:none; color:#ef4444; font-weight:bold; margin-top:5px;">رقم البطاقة يجب أن يكون 16 رقماً</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <input type="text" id="cardExpiry" maxlength="5" placeholder="MM/YY" class="w-full p-5 rounded-2xl border-2 border-white outline-none font-bold text-center focus:border-blue-500 shadow-inner">
+                        <input type="password" id="cardCvv" maxlength="3" inputmode="numeric" placeholder="CVV" class="w-full p-5 rounded-2xl border-2 border-white outline-none font-bold text-center focus:border-blue-500 shadow-inner">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-4">
+            <!-- الكارت الجانبي المعدل بناءً على طلبك ليطابق الصورة -->
+            <div class="bg-[#1e293b] text-white p-8 md:p-10 rounded-[2.5rem] shadow-2xl sticky top-24 overflow-hidden">
+                <!-- تأثير إضاءة خفيف في الخلفية -->
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- العنوان (مطابق للصورة) -->
+                <h3 class="text-2xl font-black mb-8 flex items-center justify-end gap-3 text-orange-400 relative z-10">
+                    <span class="mt-1">تفاصيل الحجز</span>
+                    <i data-lucide="receipt-text" class="w-8 h-8"></i>
+                </h3>
+
+                <div class="space-y-5 relative z-10 font-bold text-right">
+                    <!-- مسار الرحلة -->
+                    <div class="space-y-1 mb-2">
+                        <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest text-right">مسار الرحلة</p>
+                        <p id="sum-route" class="text-xl font-black text-blue-400 leading-relaxed flex items-center justify-end flex-wrap gap-2 dir-rtl">
+                            --
+                        </p>
+                        <p id="sum-date" class="text-slate-400 text-[11px] font-bold mt-1 text-right">التاريخ المختار: --</p>
+                    </div>
+
+                    <!-- خط فاصل -->
+                    <hr class="border-slate-700/50 my-6">
+
+                    <!-- بيانات التذكرة (العنوان يمين والقيمة يسار كما في الصورة) -->
+                    <div class="flex justify-between items-center text-sm">
+                        <span id="transport-label" class="text-slate-400">وسيلة السفر:</span>
+                        <span id="sum-train-type" class="text-white font-black text-left">--</span>
+                    </div>
+
+                    <div class="flex justify-between items-center text-sm" id="sum-carriage-container">
+                        <span class="text-slate-400">رقم العربة:</span>
+                        <span id="sum-carriage" class="text-white font-black text-left">--</span>
+                    </div>
+
+                    <div class="flex justify-between items-center text-sm" id="sum-seat-container">
+                        <span class="text-slate-400">المقاعد:</span>
+                        <span id="sum-seat" class="text-white font-black text-left break-words max-w-[150px]">--</span>
+                    </div>
+
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-slate-400">عدد المسافرين:</span>
+                        <span id="sum-passengers" class="text-white font-black text-left">--</span>
+                    </div>
+
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-slate-400">وسيلة الدفع:</span>
+                        <span id="sum-payment" class="text-blue-400 font-black text-left">فودافون كاش</span>
+                    </div>
+
+                    <!-- خط فاصل -->
+                    <hr class="border-slate-700/50 my-6">
+
+                    <!-- الإجمالي المستحق -->
+                    <div class="pt-2 flex flex-col items-center gap-1">
+                        <p class="text-slate-400 text-[12px] font-black text-center">الإجمالي المستحق</p>
+                        <div class="flex justify-center items-baseline gap-2 text-orange-400 mt-1">
+                            <p class="text-[4rem] font-black tracking-tighter leading-none" id="sum-price">0</p>
+                            <span class="font-black text-2xl">ج.م</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- زر الإصدار (دائري كما في الصورة) -->
+                <button onclick="processFinalStep()" class="w-full mt-10 bg-blue-600 hover:bg-blue-500 py-4 rounded-full font-black text-xl transition-all flex items-center justify-center gap-3 shadow-xl active:scale-95 relative z-10 group text-white">
+                    إصدار التذكرة
+                    <i data-lucide="printer" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gradient-to-b from-[#0f172a] to-[#020617] text-white pt-16 pb-8 px-6">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+
+                <!-- اللوجو -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4 cursor-pointer">
+                        <div class="bg-blue-600 p-2 rounded-xl shadow-lg flex items-center justify-center">
+                            <img src="logo.png" alt="logo" class="w-6 h-6 object-contain">
+                        </div>
+                        <span class="text-2xl font-black tracking-wide">راحل</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        المنصة الأولى في مصر التي تجمع كافة وسائل النقل في مكان واحد لتسهيل تجربة سفرك بضمان وأمان سافر مع راحل.
+                    </p>
+                </div>
+
+                <!-- روابط -->
+                <div>
+                    <h4 class="text-blue-400 font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">عن راحل</a></li>
+                        <li><a href="#" class="hover:text-white transition">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="hover:text-white transition">سياسة الخصوصية</a></li>
+                        <li><a href="#" class="hover:text-white transition">شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+
+                <!-- خدمات -->
+                <div>
+                    <h4 class="text-blue-400 font-bold mb-4">خدماتنا</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li> <a href="index.html#booking-section" onclick="updateSearchFields('train')">حجز القطارات</a></li>
+                        <li> <a href="index.html#booking-section" onclick="updateSearchFields('bus')">أتوبيسات</a></li>
+                        <li><a href="index.html#booking-section" onclick="updateSearchFields('car')">السيارات الملاكي</a></li>
+                    </ul>
+                </div>
+
+                <!-- تواصل -->
+                <div>
+                    <h4 class="text-blue-400 font-bold mb-4">تواصل معنا</h4>
+                    <!-- أيقونات -->
+                    <div class="flex gap-3 mb-4">
+                        <a href="https://www.facebook.com/amr.mohammed.502959?locale=ar_AR" class="bg-gray-800 p-3 rounded-full hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/qr/FZHM6QXH5QPJB1" class="bg-gray-800 p-3 rounded-full hover:bg-green-500 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://x.com/home" class="bg-gray-800 p-3 rounded-full hover:bg-blue-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 text-sm">📧american9lss@gmail.com</p>
+                    <p class="text-gray-400 text-sm">📞 01064503810</p>
+                </div>
+
+            </div>
+
+            <!-- الحقوق -->
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-xs">
+                © 2026 جميع الحقوق محفوظة لمنصة راحل
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

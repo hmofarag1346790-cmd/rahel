@@ -1,0 +1,541 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راحل برو | لوحة القيادة المتطورة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+        theme: {
+        extend: {
+        fontFamily: { sans: ['Cairo', 'sans-serif'] },
+        colors: {
+        primary: '#10b981',
+        secondary: '#6366f1',
+        surface: '#ffffff',
+        background: '#f8fafc',
+        dark: '#1e293b'
+        },
+        borderRadius: {
+        '4xl': '2rem',
+        '5xl': '3rem'
+        }
+        }
+        }
+        }
+    </script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navbar -->
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-gray-100">
+        <div class="max-w-[1600px] mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="bg-primary/10 p-2 rounded-2xl flex items-center justify-center shadow-sm border border-primary/20">
+                    <img src="logo.png" alt="شعار راحل" class="w-8 h-8 object-contain">
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-tight">راحل <span class="text-primary text-sm font-bold block -mt-1 uppercase">Partner</span></h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex flex-col text-left border-l pl-6 border-gray-200">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-left">أرباح الأسبوع</span>
+                    <span class="text-lg font-black text-dark text-left font-mono">٣,٤٥٠.٠٠ ج.م</span>
+                </div>
+
+                <!-- زر متصل/غير متصل الجديد -->
+                <div class="flex items-center gap-3 bg-gray-50 px-4 py-2 rounded-2xl border border-gray-100">
+                    <span id="status-text" class="text-sm font-bold text-emerald-600 w-12 text-center">متصل</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="status-toggle" class="sr-only peer" checked onchange="toggleOnlineStatus()">
+                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                    </label>
+                </div>
+
+                <!-- زر تسجيل الخروج -->
+                <button onclick="window.location.href='index.html'" class="hidden md:flex items-center gap-2 text-red-500 hover:bg-red-50 px-4 py-2 rounded-xl font-bold text-sm transition-colors border border-transparent hover:border-red-100">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    تسجيل خروج
+                </button>
+
+                <div class="relative group cursor-pointer">
+                    <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-primary/20 p-0.5">
+                        <img src="https://ui-avatars.com/api/?name=Ahmed+Driver&background=10b981&color=fff" class="w-full h-full rounded-xl object-cover">
+                    </div>
+                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-primary border-2 border-white rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- ... existing code ... -->
+
+    <div class="max-w-[1600px] mx-auto px-6 pt-28 pb-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- Sidebar -->
+            <aside class="lg:col-span-3 space-y-6">
+                <div class="bg-white p-6 rounded-4xl shadow-sm border border-gray-100 space-y-2">
+                    <button onclick="showPage('home')" class="sidebar-item active w-full flex items-center gap-4 px-5 py-4 rounded-2xl font-bold transition-all">
+                        <i data-lucide="layout-grid" class="w-5 h-5"></i> نظرة عامة
+                    </button>
+                    <button onclick="showPage('trips')" class="sidebar-item w-full flex items-center gap-4 px-5 py-4 rounded-2xl font-bold text-gray-400 hover:bg-gray-50 transition-all">
+                        <i data-lucide="navigation" class="w-5 h-5"></i> رحلاتي النشطة
+                    </button>
+                    <button onclick="showPage('wallet')" class="sidebar-item w-full flex items-center gap-4 px-5 py-4 rounded-2xl font-bold text-gray-400 hover:bg-gray-50 transition-all">
+                        <i data-lucide="wallet-minimal" class="w-5 h-5"></i> التقارير المالية
+                    </button>
+                    <button onclick="showPage('messages')" class="sidebar-item w-full flex items-center gap-4 px-5 py-4 rounded-2xl font-bold text-gray-400 hover:bg-gray-50 transition-all">
+                        <i data-lucide="message-square" class="w-5 h-5"></i> الدعم الفني
+                        <span class="mr-auto bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full">٣</span>
+                    </button>
+                    <div class="pt-4 mt-4 border-t border-gray-50">
+                        <button onclick="showPage('settings')" class="sidebar-item w-full flex items-center gap-4 px-5 py-4 rounded-2xl font-bold text-gray-400 hover:bg-gray-50 transition-all">
+                            <i data-lucide="settings" class="w-5 h-5"></i> إعدادات المركبة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Ad/Card -->
+                <div class="bg-gradient-to-br from-dark to-slate-800 p-6 rounded-4xl text-white relative overflow-hidden group">
+                    <div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform duration-700">
+                        <i data-lucide="award" class="w-32 h-32"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">مستوى التميز</h4>
+                    <p class="text-xs text-gray-400 mb-4 leading-relaxed">أكمل ٥ رحلات إضافية للحصول على مكافأة نهاية الأسبوع (٥٠٠ ج.م)</p>
+                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-primary h-full w-[70%]"></div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="lg:col-span-9">
+
+                <!-- Page: Home -->
+                <section id="home-page" class="page-content active space-y-8">
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-white p-6 rounded-3xl border border-gray-100 flex items-center gap-5">
+                            <div class="w-12 h-12 bg-emerald-50 text-primary rounded-2xl flex items-center justify-center">
+                                <i data-lucide="trending-up"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-400">قبول الطلبات</p>
+                                <h3 class="text-xl font-black">٩٨٪</h3>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl border border-gray-100 flex items-center gap-5">
+                            <div class="w-12 h-12 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center">
+                                <i data-lucide="star"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-400">تقييم العملاء</p>
+                                <h3 class="text-xl font-black">٤.٩٥</h3>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl border border-gray-100 flex items-center gap-5">
+                            <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center">
+                                <i data-lucide="clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-400">وقت الوصول</p>
+                                <h3 class="text-xl font-black">٨ د</h3>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl border border-gray-100 flex items-center gap-5">
+                            <div class="w-12 h-12 bg-purple-50 text-purple-500 rounded-2xl flex items-center justify-center">
+                                <i data-lucide="fuel"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-400">توفير الوقود</p>
+                                <h3 class="text-xl font-black">١٢٪</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layout: Map & New Request -->
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+                        <!-- Mock Map Container -->
+                        <div class="bg-slate-200 rounded-5xl h-[450px] relative overflow-hidden shadow-inner border border-gray-200">
+                            <!-- Overlay Map UI -->
+                            <div class="absolute inset-0 bg-[url('https://api.mapbox.com/styles/v1/mapbox/light-v10/static/31.2357,30.0444,12,0/800x600?access_token=none')] bg-cover opacity-60"></div>
+
+                            <!-- Tracking Marker -->
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pulse-green bg-primary w-6 h-6 rounded-full border-4 border-white z-10"></div>
+
+                            <div class="absolute bottom-6 right-6 flex flex-col gap-2">
+                                <button class="w-10 h-10 bg-white rounded-xl shadow-lg flex items-center justify-center hover:bg-gray-50"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                                <button class="w-10 h-10 bg-white rounded-xl shadow-lg flex items-center justify-center hover:bg-gray-50"><i data-lucide="minus" class="w-4 h-4"></i></button>
+                            </div>
+
+                            <div class="absolute top-6 left-6 glass px-4 py-2 rounded-2xl text-xs font-bold flex items-center gap-2">
+                                <span class="w-2 h-2 bg-red-500 rounded-full animate-ping"></span>
+                                منطقة نشطة (طلب مرتفع)
+                            </div>
+                        </div>
+
+                        <!-- Side Interaction -->
+                        <div id="request-container" class="space-y-6">
+                            <!-- Empty State (Waiting for requests) -->
+                            <div id="empty-state" class="bg-white p-10 rounded-5xl border border-gray-100 flex flex-col items-center justify-center text-center h-full min-h-[400px]">
+                                <div class="relative w-24 h-24 mb-6">
+                                    <div class="absolute inset-0 bg-primary/20 rounded-full animate-ping"></div>
+                                    <div class="absolute inset-2 bg-primary/40 rounded-full animate-pulse"></div>
+                                    <div class="absolute inset-4 bg-primary text-white rounded-full flex items-center justify-center z-10 shadow-lg">
+                                        <i data-lucide="radar" class="w-8 h-8"></i>
+                                    </div>
+                                </div>
+                                <h3 class="font-black text-xl mb-2">جاري البحث عن طلبات...</h3>
+                                <p class="text-gray-400 text-sm">أنت متصل الآن. ستتلقى إشعارات فور توفر رحلات قريبة منك.</p>
+
+                                <!-- Simulation Button (For Demo Purposes) -->
+                                <button onclick="simulateNewRequest()" class="mt-8 bg-dark text-white px-6 py-3 rounded-2xl font-bold hover:scale-105 transition-transform flex items-center gap-2 shadow-xl shadow-dark/20">
+                                    <i data-lucide="smartphone-nfc" class="w-4 h-4 text-primary"></i> محاكاة ضغطة "احجز" من العميل
+                                </button>
+                            </div>
+
+                            <!-- Notification Item -->
+                            <div class="bg-blue-600 p-6 rounded-4xl text-white flex items-center gap-5 shadow-lg shadow-blue-500/20">
+                                <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
+                                    <i data-lucide="info"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold">تحديث الشروط</h5>
+                                    <p class="text-xs text-blue-100">تم تحديث عمولة التطبيق لتصبح ٥٪ بدلاً من ٨٪ لهذا الشهر.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Page: Trips -->
+                <section id="trips-page" class="page-content space-y-6">
+                    <div class="flex justify-between items-center px-4">
+                        <h2 class="text-2xl font-black italic">سجل الحركة <span class="text-primary text-sm font-normal ml-2">١٤٥ رحلة مكتملة</span></h2>
+                        <button class="bg-white border border-gray-200 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+                            <i data-lucide="filter" class="w-4 h-4"></i> تصفية
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Trip Item -->
+                        <div class="bg-white p-6 rounded-4xl border border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center text-primary">
+                                    <i data-lucide="car"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">رحلة رقم #RAH-9982</h4>
+                                    <p class="text-xs text-gray-400">أمس، ٠٨:٣٠ م • توصيل ركاب</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-10">
+                                <div class="text-center">
+                                    <p class="text-[10px] font-bold text-gray-400 uppercase">المسافة</p>
+                                    <p class="font-black text-sm">١٢.٥ كم</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-[10px] font-bold text-gray-400 uppercase">الأرباح</p>
+                                    <p class="font-black text-sm">١٨٠ ج.م</p>
+                                </div>
+                                <div>
+                                    <span class="bg-emerald-50 text-emerald-600 px-4 py-2 rounded-full text-xs font-bold">مكتملة بنجاح</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Trip Item -->
+                        <div class="bg-white p-6 rounded-4xl border border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-6 opacity-80">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-400">
+                                    <i data-lucide="car"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">رحلة رقم #RAH-9980</h4>
+                                    <p class="text-xs text-gray-400">١٢ أكتوبر • توصيل ركاب</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-10">
+                                <div class="text-center">
+                                    <p class="text-[10px] font-bold text-gray-400 uppercase">المسافة</p>
+                                    <p class="font-black text-sm">٥ كم</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-[10px] font-bold text-gray-400 uppercase">الأرباح</p>
+                                    <p class="font-black text-sm">٠.٠٠ ج.م</p>
+                                </div>
+                                <div>
+                                    <span class="bg-red-50 text-red-500 px-4 py-2 rounded-full text-xs font-bold">تم الإلغاء</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Page: Wallet -->
+                <section id="wallet-page" class="page-content space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-dark rounded-5xl p-10 text-white shadow-2xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-primary rounded-full blur-[100px] opacity-20 -mr-32 -mt-32"></div>
+                            <p class="text-gray-400 font-bold mb-2">الرصيد المتاح للسحب</p>
+                            <h2 class="text-5xl font-black mb-8">٢,٨٥٠.<span class="text-xl opacity-50">٥٠</span> <span class="text-sm font-normal text-primary">ج.م</span></h2>
+                            <div class="flex gap-4">
+                                <button onclick="triggerToast('تم تقديم طلب السحب بنجاح! سيتم تحويل الرصيد قريباً.')" class="bg-primary text-white px-8 py-4 rounded-2xl font-black text-sm hover:scale-105 transition-transform">سحب فوري</button>
+                                <button onclick="openWalletModal()" class="bg-white/10 text-white px-8 py-4 rounded-2xl font-bold text-sm hover:bg-white/20">تفاصيل المحفظة</button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-5xl p-10 border border-gray-100 shadow-sm flex flex-col justify-center">
+                            <h4 class="font-bold text-gray-400 mb-6 flex items-center gap-2">
+                                <i data-lucide="info" class="w-4 h-4"></i> معلومة مالية
+                            </h4>
+                            <p class="text-lg leading-relaxed">أرباحك هذا الشهر أعلى بنسبة <span class="text-primary font-black">١٨٪</span> مقارنة بالشهر الماضي. استمر في هذا الأداء!</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-4xl border border-gray-100 overflow-hidden">
+                        <div class="p-6 border-b border-gray-50 flex justify-between items-center">
+                            <h3 class="font-black italic">تحليل الدخل الأسبوعي</h3>
+                            <span class="text-xs font-bold text-gray-400">آخر ٧ أيام</span>
+                        </div>
+                        <div class="p-10 flex items-end justify-between h-48 gap-4 px-12">
+                            <div class="w-12 bg-gray-50 rounded-t-xl relative group">
+                                <div class="absolute bottom-0 w-full bg-gray-200 h-[40%] rounded-t-xl group-hover:bg-primary transition-colors"></div>
+                                <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-gray-400">سبت</span>
+                            </div>
+                            <div class="w-12 bg-gray-50 rounded-t-xl relative group">
+                                <div class="absolute bottom-0 w-full bg-gray-200 h-[65%] rounded-t-xl group-hover:bg-primary transition-colors"></div>
+                                <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-gray-400">أحد</span>
+                            </div>
+                            <div class="w-12 bg-gray-50 rounded-t-xl relative group">
+                                <div class="absolute bottom-0 w-full bg-primary h-[90%] rounded-t-xl"></div>
+                                <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-primary">اثنين</span>
+                            </div>
+                            <div class="w-12 bg-gray-50 rounded-t-xl relative group">
+                                <div class="absolute bottom-0 w-full bg-gray-200 h-[50%] rounded-t-xl group-hover:bg-primary transition-colors"></div>
+                                <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-gray-400">ثلاثاء</span>
+                            </div>
+                            <div class="w-12 bg-gray-50 rounded-t-xl relative group">
+                                <div class="absolute bottom-0 w-full bg-gray-200 h-[75%] rounded-t-xl group-hover:bg-primary transition-colors"></div>
+                                <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-gray-400">أربعاء</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Page: Settings -->
+                <section id="settings-page" class="page-content space-y-8">
+                    <div class="max-w-2xl">
+                        <h2 class="text-2xl font-black mb-8 italic">إعدادات الحساب و المركبة</h2>
+                        <div class="space-y-6">
+                            <div class="bg-white p-8 rounded-4xl border border-gray-100">
+                                <h4 class="font-bold mb-6 border-b pb-4 border-gray-50">البيانات الأساسية</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="space-y-1">
+                                        <label class="text-xs font-bold text-gray-400 mr-2 uppercase tracking-wide">الاسم</label>
+                                        <input type="text" value="أحمد محمد علي" class="w-full bg-gray-50 border-0 p-4 rounded-2xl font-bold outline-none focus:ring-2 focus:ring-primary/20">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-xs font-bold text-gray-400 mr-2 uppercase tracking-wide">رقم الهاتف</label>
+                                        <input type="tel" value="+20 123 456 7890" class="w-full bg-gray-50 border-0 p-4 rounded-2xl font-bold outline-none focus:ring-2 focus:ring-primary/20">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-8 rounded-4xl border border-gray-100">
+                                <h4 class="font-bold mb-6 border-b pb-4 border-gray-50">معلومات السيارة</h4>
+                                <div class="flex items-center gap-6 mb-6">
+                                    <!-- Image Preview Container -->
+                                    <div id="vehicle-image-preview" class="w-24 h-24 bg-gray-100 rounded-3xl flex items-center justify-center text-gray-300 overflow-hidden bg-cover bg-center transition-all">
+                                        <i data-lucide="camera" class="w-8 h-8"></i>
+                                    </div>
+
+                                    <!-- File Input & Label -->
+                                    <div class="relative">
+                                        <input type="file" id="vehicle-image-upload" accept="image/*" class="hidden" onchange="previewVehicleImage(event)">
+                                        <label for="vehicle-image-upload" class="text-primary font-bold text-sm underline cursor-pointer hover:text-emerald-700 transition-colors">تغيير صورة السيارة</label>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="space-y-1">
+                                        <label class="text-xs font-bold text-gray-400 mr-2 uppercase tracking-wide">نوع المركبة</label>
+                                        <select class="w-full bg-gray-50 border-0 p-4 rounded-2xl font-bold outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer appearance-none text-dark">
+                                            <option value="سيارة سيدان" selected>سيارة سيدان (ملاكي)</option>
+                                            <option value="سيارة عائلية">سيارة عائلية (SUV)</option>
+                                            <option value="سيارة هاتشباك">سيارة هاتشباك</option>
+                                        </select>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-xs font-bold text-gray-400 mr-2 uppercase tracking-wide">رقم اللوحة</label>
+                                        <input type="text" value="أ ب ج ١٢٣٤" class="w-full bg-gray-50 border-0 p-4 rounded-2xl font-bold outline-none focus:ring-2 focus:ring-primary/20 text-dark">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Save Button -->
+                        <div class="flex justify-end mt-8">
+                            <button onclick="triggerToast('تم حفظ التعديلات بنجاح')" class="bg-primary text-white px-8 py-4 rounded-2xl font-black hover:scale-105 transition-transform shadow-lg shadow-primary/20 flex items-center gap-2">
+                                <i data-lucide="save" class="w-5 h-5"></i>
+                                حفظ التعديلات
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Page: Messages (صفحة الدعم الفني المفقودة) -->
+                <section id="messages-page" class="page-content space-y-6">
+                    <div class="bg-white rounded-4xl border border-gray-100 overflow-hidden flex flex-col h-[650px] shadow-sm">
+                        <!-- Chat Header -->
+                        <div class="p-6 border-b border-gray-50 flex justify-between items-center bg-gray-50">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center">
+                                    <i data-lucide="headset" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-black text-lg">فريق دعم راحل</h3>
+                                    <span class="text-xs font-bold text-emerald-500 flex items-center gap-1.5 mt-1">
+                                        <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span> متاح للرد فوراً
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages Area -->
+                        <div class="flex-1 p-6 overflow-y-auto space-y-6 bg-[#f8fafc]">
+                            <!-- Support Message -->
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 shadow-md">
+                                    <i data-lucide="headphones" class="w-5 h-5"></i>
+                                </div>
+                                <div class="bg-white p-4 rounded-3xl rounded-tr-none shadow-sm border border-gray-100 max-w-[80%]">
+                                    <p class="text-sm font-bold text-gray-800 leading-relaxed">أهلاً بك كابتن أحمد في دعم راحل، كيف يمكنني مساعدتك اليوم؟</p>
+                                    <span class="text-[10px] font-bold text-gray-400 mt-2 block">١٠:٣٠ ص</span>
+                                </div>
+                            </div>
+
+                            <!-- Driver Message -->
+                            <div class="flex gap-4 flex-row-reverse">
+                                <img src="https://ui-avatars.com/api/?name=Ahmed+Driver&background=10b981&color=fff" class="w-10 h-10 rounded-full flex-shrink-0 shadow-md border-2 border-white">
+                                <div class="bg-primary text-white p-4 rounded-3xl rounded-tl-none shadow-md max-w-[80%] text-right">
+                                    <p class="text-sm leading-relaxed">لدي استفسار بخصوص نسبة العمولة في رحلة رقم #RAH-9982، يبدو أن هناك خطأ في الحساب.</p>
+                                    <span class="text-[10px] font-bold text-emerald-100 mt-2 block">١٠:٣٢ ص</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input -->
+                        <div class="p-5 bg-white border-t border-gray-50">
+                            <div class="flex items-center gap-4">
+                                <button class="text-gray-400 hover:text-primary transition-colors p-2 hover:bg-gray-50 rounded-xl">
+                                    <i data-lucide="paperclip" class="w-5 h-5"></i>
+                                </button>
+                                <input type="text" placeholder="اكتب رسالتك لفريق الدعم..." class="flex-1 bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 font-bold outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm">
+                                <button onclick="triggerToast('تم إرسال رسالتك لفريق الدعم')" class="bg-dark text-white w-14 h-14 rounded-2xl flex items-center justify-center hover:scale-105 transition-transform shadow-lg shadow-dark/20 flex-shrink-0">
+                                    <i data-lucide="send" class="w-5 h-5 rtl:-scale-x-100"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Wallet Details Modal -->
+    <div id="wallet-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-dark/60 backdrop-blur-sm" onclick="closeWalletModal()"></div>
+        <!-- Modal Content -->
+        <div class="bg-white rounded-4xl w-full max-w-lg relative z-10 p-8 shadow-2xl m-4 animate-[slideUp_0.3s_ease-out]">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-black italic">سجل المعاملات</h3>
+                <button onclick="closeWalletModal()" class="w-10 h-10 bg-gray-100 rounded-2xl flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+                <!-- Transaction Item (Income) -->
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-2xl border border-gray-100">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center">
+                            <i data-lucide="arrow-down-left"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm">أرباح رحلة #RAH-9982</h5>
+                            <p class="text-[10px] font-bold text-gray-400">اليوم, ٠٨:٣٠ م</p>
+                        </div>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-black text-emerald-600 text-lg">+١٨٠ ج.م</p>
+                    </div>
+                </div>
+
+                <!-- Transaction Item (Withdrawal) -->
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-2xl border border-gray-100">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center">
+                            <i data-lucide="arrow-up-right"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm">سحب رصيد (فودافون كاش)</h5>
+                            <p class="text-[10px] font-bold text-gray-400">أمس, ١٠:٠٠ ص</p>
+                        </div>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-black text-red-600 text-lg">-١٥٠0 ج.م</p>
+                    </div>
+                </div>
+
+                <!-- Transaction Item (Income) -->
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-2xl border border-gray-100">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center">
+                            <i data-lucide="arrow-down-left"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm">مكافأة إتمام ٥ رحلات</h5>
+                            <p class="text-[10px] font-bold text-gray-400">١٢ أكتوبر, ٠٤:١٥ م</p>
+                        </div>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-black text-emerald-600 text-lg">+٥٠٠ ج.م</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-gray-100 flex justify-between items-center">
+                <span class="text-gray-400 font-bold">إجمالي الرصيد المتاح</span>
+                <span class="text-2xl font-black text-dark">٢,٨٥٠.٥٠ ج.م</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-10 left-10 z-[100] translate-x-[-150%] transition-transform duration-500 ease-out">
+        <div class="bg-dark text-white p-5 rounded-3xl shadow-2xl flex items-center gap-4 border-l-4 border-primary glass">
+            <div class="w-10 h-10 bg-primary/20 text-primary rounded-xl flex items-center justify-center">
+                <i data-lucide="bell" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p id="toast-msg" class="font-bold text-sm">تم تحديث البيانات</p>
+                <p class="text-[10px] text-gray-400">الآن • نظام راحل الذكي</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Sound -->
+    <audio id="notification-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    <script src="~/js/site.js"></script>
+
+</body>
+</html>

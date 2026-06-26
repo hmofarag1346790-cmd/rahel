@@ -1,0 +1,1620 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راحل — لوحة التحكم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <style>
+        *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0
+        }
+
+        :root {
+        --blue: #2563eb;
+        --blue-light: #eff6ff;
+        --green: #059669;
+        --green-light: #ecfdf5;
+        --amber: #d97706;
+        --amber-light: #fffbeb;
+        --red: #dc2626;
+        --red-light: #fef2f2;
+        --purple: #7c3aed;
+        --purple-light: #f5f3ff;
+        --gray-50: #f8fafc;
+        --gray-100: #f1f5f9;
+        --gray-200: #e2e8f0;
+        --gray-400: #94a3b8;
+        --gray-600: #475569;
+        --gray-800: #1e293b;
+        --white: #fff;
+        --sidebar: 220px;
+        --radius: 14px;
+        --radius-sm: 10px;
+        --shadow: 0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+        }
+
+        body {
+        font-family: 'Cairo',sans-serif;
+        background: var(--gray-50);
+        color: var(--gray-800);
+        display: flex;
+        min-height: 100vh
+        }
+
+        .sidebar {
+        width: var(--sidebar);
+        background: var(--white);
+        border-left: 1px solid var(--gray-200);
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 100
+        }
+
+        .sidebar-logo {
+        padding: 24px 20px 20px;
+        border-bottom: 1px solid var(--gray-100)
+        }
+
+        .logo-badge {
+        background: var(--blue);
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 10px
+        }
+
+        .logo-badge i {
+        color: #fff;
+        font-size: 18px
+        }
+
+        .logo-text {
+        font-size: 20px;
+        font-weight: 900;
+        color: var(--blue)
+        }
+
+        .logo-sub {
+        font-size: 11px;
+        color: var(--gray-400);
+        font-weight: 600
+        }
+
+        .sidebar-nav {
+        flex: 1;
+        padding: 16px 12px;
+        overflow-y: auto
+        }
+
+        .nav-section {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--gray-400);
+        letter-spacing: .08em;
+        padding: 14px 8px 6px;
+        text-transform: uppercase
+        }
+
+        .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 12px;
+        border-radius: var(--radius-sm);
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--gray-600);
+        cursor: pointer;
+        transition: all .15s;
+        margin-bottom: 2px;
+        border: none;
+        background: none;
+        width: 100%;
+        text-align: right
+        }
+
+        .nav-item i {
+        width: 18px;
+        text-align: center;
+        font-size: 14px
+        }
+
+        .nav-item:hover {
+        background: var(--gray-100);
+        color: var(--gray-800)
+        }
+
+        .nav-item.active {
+        background: var(--blue-light);
+        color: var(--blue)
+        }
+
+        .sidebar-footer {
+        padding: 16px 12px;
+        border-top: 1px solid var(--gray-100)
+        }
+
+        .sidebar-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm)
+        }
+
+        .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        flex-shrink: 0
+        }
+
+        .user-name {
+        font-size: 13px;
+        font-weight: 700
+        }
+
+        .user-role {
+        font-size: 11px;
+        color: var(--gray-400)
+        }
+
+        .main {
+        margin-right: var(--sidebar);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0
+        }
+
+        .topbar {
+        background: var(--white);
+        border-bottom: 1px solid var(--gray-200);
+        padding: 0 28px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 50
+        }
+
+        .topbar-title {
+        font-size: 18px;
+        font-weight: 900
+        }
+
+        .topbar-title span {
+        color: var(--blue)
+        }
+
+        .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 12px
+        }
+
+        .topbar-badge {
+        background: var(--green-light);
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 99px;
+        display: flex;
+        align-items: center;
+        gap: 6px
+        }
+
+        .topbar-badge::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        background: var(--green);
+        border-radius: 50%
+        }
+
+        .content {
+        padding: 28px;
+        flex: 1
+        }
+
+        .page {
+        display: none
+        }
+
+        .page.active {
+        display: block
+        }
+
+        .section-title {
+        font-size: 22px;
+        font-weight: 900;
+        margin-bottom: 6px
+        }
+
+        .section-sub {
+        font-size: 13px;
+        color: var(--gray-400);
+        margin-bottom: 24px
+        }
+
+        .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 16px;
+        margin-bottom: 24px
+        }
+
+        .stat-card {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow)
+        }
+
+        .stat-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        margin-bottom: 14px
+        }
+
+        .stat-icon.blue {
+        background: var(--blue-light);
+        color: var(--blue)
+        }
+
+        .stat-icon.green {
+        background: var(--green-light);
+        color: var(--green)
+        }
+
+        .stat-icon.amber {
+        background: var(--amber-light);
+        color: var(--amber)
+        }
+
+        .stat-icon.red {
+        background: var(--red-light);
+        color: var(--red)
+        }
+
+        .stat-icon.purple {
+        background: var(--purple-light);
+        color: var(--purple)
+        }
+
+        .stat-val {
+        font-size: 28px;
+        font-weight: 900;
+        line-height: 1
+        }
+
+        .stat-label {
+        font-size: 12.5px;
+        color: var(--gray-400);
+        margin-top: 6px;
+        font-weight: 600
+        }
+
+        .stat-change {
+        font-size: 11.5px;
+        font-weight: 700;
+        margin-top: 8px
+        }
+
+        .stat-change.up {
+        color: var(--green)
+        }
+
+        .charts-row {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 16px;
+        margin-bottom: 24px
+        }
+
+        .card {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow)
+        }
+
+        .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px
+        }
+
+        .card-title {
+        font-size: 15px;
+        font-weight: 700
+        }
+
+        .table-wrap {
+        overflow-x: auto
+        }
+
+        table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px
+        }
+
+        thead th {
+        padding: 10px 14px;
+        text-align: right;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--gray-400);
+        border-bottom: 1px solid var(--gray-200);
+        background: var(--gray-50)
+        }
+
+        tbody td {
+        padding: 13px 14px;
+        border-bottom: 1px solid var(--gray-100);
+        color: var(--gray-800)
+        }
+
+        tbody tr:last-child td {
+        border-bottom: none
+        }
+
+        tbody tr:hover td {
+        background: var(--gray-50)
+        }
+
+        .badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 6px
+        }
+
+        .badge-active {
+        background: #dcfce7;
+        color: #15803d
+        }
+
+        .badge-pending {
+        background: #fef3c7;
+        color: #92400e
+        }
+
+        .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 24px
+        }
+
+        .driver-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--gray-100)
+        }
+
+        .driver-card:last-child {
+        border-bottom: none
+        }
+
+        .driver-av {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+        flex-shrink: 0
+        }
+
+        .driver-name {
+        font-size: 14px;
+        font-weight: 700
+        }
+
+        .driver-meta {
+        font-size: 12px;
+        color: var(--gray-400)
+        }
+
+        .driver-rating {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--amber);
+        margin-right: auto
+        }
+
+        /* ═══════════════════════════════════════════
+        CUSTOMERS PAGE STYLES
+        ═══════════════════════════════════════════ */
+        .cust-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap
+        }
+
+        .cust-search {
+        flex: 1;
+        min-width: 200px;
+        position: relative
+        }
+
+        .cust-search input {
+        width: 100%;
+        padding: 10px 38px 10px 14px;
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        font-family: 'Cairo',sans-serif;
+        font-size: 13px;
+        color: var(--gray-800);
+        background: var(--white);
+        outline: none;
+        transition: border .15s
+        }
+
+        .cust-search input:focus {
+        border-color: var(--blue)
+        }
+
+        .cust-search i {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray-400);
+        font-size: 14px
+        }
+
+        .cust-filter-wrap {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap
+        }
+
+        .cust-filter-btn {
+        padding: 8px 16px;
+        border-radius: 99px;
+        border: 1px solid var(--gray-200);
+        background: var(--white);
+        color: var(--gray-600);
+        font-family: 'Cairo',sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all .15s
+        }
+
+        .cust-filter-btn:hover {
+        border-color: var(--blue);
+        color: var(--blue)
+        }
+
+        .cust-filter-btn.active {
+        background: var(--blue);
+        color: #fff;
+        border-color: var(--blue)
+        }
+
+        .cust-month-sel {
+        padding: 9px 14px;
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        font-family: 'Cairo',sans-serif;
+        font-size: 13px;
+        color: var(--gray-800);
+        background: var(--white);
+        cursor: pointer;
+        outline: none
+        }
+
+        .cust-month-sel:focus {
+        border-color: var(--blue)
+        }
+
+        .cust-podium {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 32px;
+        padding: 0 24px
+        }
+
+        .pod-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        max-width: 160px
+        }
+
+        .pod-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 8px;
+        position: relative
+        }
+
+        .pod-crown {
+        position: absolute;
+        top: -14px;
+        font-size: 18px
+        }
+
+        .pod-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--gray-800);
+        text-align: center;
+        margin-bottom: 2px
+        }
+
+        .pod-trips {
+        font-size: 11px;
+        color: var(--gray-400);
+        text-align: center;
+        margin-bottom: 8px
+        }
+
+        .pod-spent {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--blue);
+        text-align: center;
+        margin-bottom: 8px
+        }
+
+        .pod-block {
+        width: 100%;
+        border-radius: 10px 10px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center
+        }
+
+        .pod-rank-badge {
+        font-size: 20px;
+        font-weight: 900;
+        color: rgba(255,255,255,.6)
+        }
+
+        .cust-stats-row {
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 14px;
+        margin-bottom: 24px
+        }
+
+        .cust-mini-stat {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        box-shadow: var(--shadow)
+        }
+
+        .cust-mini-stat .val {
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--gray-800)
+        }
+
+        .cust-mini-stat .lbl {
+        font-size: 12px;
+        color: var(--gray-400);
+        font-weight: 600;
+        margin-top: 4px
+        }
+
+        .cust-table-card {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden
+        }
+
+        .cust-table-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--gray-100);
+        display: flex;
+        align-items: center;
+        justify-content: space-between
+        }
+
+        .cust-table-title {
+        font-size: 15px;
+        font-weight: 700
+        }
+
+        .cust-table-count {
+        font-size: 12px;
+        color: var(--gray-400);
+        font-weight: 600
+        }
+
+        .cust-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px
+        }
+
+        .cust-table thead th {
+        padding: 11px 16px;
+        text-align: right;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--gray-400);
+        background: var(--gray-50);
+        border-bottom: 1px solid var(--gray-200);
+        white-space: nowrap;
+        cursor: pointer;
+        user-select: none;
+        transition: color .15s
+        }
+
+        .cust-table thead th:hover {
+        color: var(--blue)
+        }
+
+        .cust-table thead th.sorted {
+        color: var(--blue)
+        }
+
+        .cust-table thead th .sort-icon {
+        font-size: 10px;
+        margin-right: 4px;
+        opacity: .5
+        }
+
+        .cust-table thead th.sorted .sort-icon {
+        opacity: 1
+        }
+
+        .cust-table tbody td {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--gray-100);
+        color: var(--gray-800);
+        vertical-align: middle
+        }
+
+        .cust-table tbody tr:last-child td {
+        border-bottom: none
+        }
+
+        .cust-table tbody tr:hover td {
+        background: #f8fafc
+        }
+
+        .cust-rank-num {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--gray-400);
+        min-width: 28px;
+        text-align: center
+        }
+
+        .cust-rank-num.top3 {
+        color: var(--amber)
+        }
+
+        .cust-av-sm {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        flex-shrink: 0
+        }
+
+        .cust-name-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px
+        }
+
+        .cust-name-text {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--gray-800)
+        }
+
+        .cust-city-text {
+        font-size: 11px;
+        color: var(--gray-400);
+        margin-top: 1px
+        }
+
+        .svc-badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 6px
+        }
+
+        .svc-bus {
+        background: #eff6ff;
+        color: #1d4ed8
+        }
+
+        .svc-train {
+        background: #ecfdf5;
+        color: #065f46
+        }
+
+        .svc-car {
+        background: #f5f3ff;
+        color: #5b21b6
+        }
+
+        .svc-mixed {
+        background: #fef3c7;
+        color: #92400e
+        }
+
+        .tier-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 6px
+        }
+
+        .tier-platinum {
+        background: #f0fdf4;
+        color: #14532d
+        }
+
+        .tier-gold {
+        background: #fffbeb;
+        color: #78350f
+        }
+
+        .tier-silver {
+        background: #f8fafc;
+        color: #475569
+        }
+
+        .tier-bronze {
+        background: #fff7ed;
+        color: #7c2d12
+        }
+
+        .trips-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px
+        }
+
+        .trips-bar-track {
+        flex: 1;
+        height: 5px;
+        background: var(--gray-200);
+        border-radius: 99px;
+        min-width: 60px;
+        max-width: 100px
+        }
+
+        .trips-bar-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: var(--blue)
+        }
+
+        .trips-num {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--gray-800);
+        min-width: 28px;
+        text-align: center
+        }
+
+        .spent-val {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--gray-800)
+        }
+
+        .rating-val {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--amber)
+        }
+
+        .rating-val i {
+        font-size: 11px
+        }
+
+        .cust-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        border-top: 1px solid var(--gray-100)
+        }
+
+        .cust-page-info {
+        font-size: 12px;
+        color: var(--gray-400)
+        }
+
+        .cust-page-btns {
+        display: flex;
+        gap: 6px
+        }
+
+        .cust-page-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid var(--gray-200);
+        background: var(--white);
+        font-family: 'Cairo',sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--gray-600);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all .15s
+        }
+
+        .cust-page-btn:hover {
+        border-color: var(--blue);
+        color: var(--blue)
+        }
+
+        .cust-page-btn.active {
+        background: var(--blue);
+        color: #fff;
+        border-color: var(--blue)
+        }
+
+        .cust-page-btn:disabled {
+        opacity: .4;
+        cursor: not-allowed
+        }
+
+        .no-results {
+        text-align: center;
+        padding: 40px;
+        color: var(--gray-400);
+        font-size: 14px
+        }
+
+        @@media(max-width: 900px) {
+        .stats-grid, .cust-stats-row {
+        grid-template-columns: repeat(2,1fr)
+        }
+
+        .charts-row, .two-col {
+        grid-template-columns: 1fr
+        }
+
+        .sidebar {
+        display: none
+        }
+
+        .main {
+        margin-right: 0
+        }
+
+        .cust-podium {
+        gap: 8px;
+        padding: 0
+        }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════ SIDEBAR ═══════════════ -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div style="display:flex;align-items:center">
+                <div class="logo-badge"><i class="fas fa-route"></i></div>
+                <div style="margin-right:10px">
+                    <div class="logo-text">راحل</div>
+                    <div class="logo-sub">لوحة التحكم</div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">الرئيسية</div>
+            <button class="nav-item active" onclick="showPage('overview')">
+                <i class="fas fa-chart-pie"></i> نظرة عامة
+            </button>
+
+            <div class="nav-section">الخدمات</div>
+            <button class="nav-item" onclick="showPage('buses')">
+                <i class="fas fa-bus"></i> الأتوبيسات
+            </button>
+            <button class="nav-item" onclick="showPage('trains')">
+                <i class="fas fa-train"></i> القطارات
+            </button>
+            <button class="nav-item" onclick="showPage('cars')">
+                <i class="fas fa-car"></i> السيارات
+            </button>
+
+            <div class="nav-section">الإدارة</div>
+            <button class="nav-item" onclick="showPage('drivers')">
+                <i class="fas fa-id-card"></i> السائقون
+            </button>
+            <button class="nav-item" onclick="showPage('trips')">
+                <i class="fas fa-road"></i> الرحلات
+            </button>
+            <button class="nav-item" onclick="showPage('customers')">
+                <i class="fas fa-trophy"></i> أفضل العملاء
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="avatar">م</div>
+                <div>
+                    <div class="user-name">محمود ابراهيم</div>
+                    <div class="user-role">Admin</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ═══════════════ MAIN ═══════════════ -->
+    <div class="main">
+        <header class="topbar">
+            <div class="topbar-title">مشروع <span>راحل</span></div>
+            <div class="topbar-right">
+                <div class="topbar-badge">النظام يعمل</div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- ═══ PAGE: OVERVIEW ═══ -->
+            <div class="page active" id="page-overview">
+                <div class="section-title">نظرة عامة</div>
+                <div class="section-sub">إحصائيات حية لمنصة راحل — مايو ٢٠٢٦</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-route"></i></div>
+                        <div class="stat-val">1,247</div>
+                        <div class="stat-label">إجمالي الرحلات هذا الشهر</div>
+                        <div class="stat-change up"><i class="fas fa-arrow-up"></i> 12% عن الشهر اللي فات</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-users"></i></div>
+                        <div class="stat-val">8,592</div>
+                        <div class="stat-label">عدد الركاب</div>
+                        <div class="stat-change up"><i class="fas fa-arrow-up"></i> 8% زيادة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon amber"><i class="fas fa-car"></i></div>
+                        <div class="stat-val">156</div>
+                        <div class="stat-label">سائق نشط</div>
+                        <div class="stat-change up"><i class="fas fa-arrow-up"></i> 5 سائقين جدد</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-chair"></i></div>
+                        <div class="stat-val">3,420</div>
+                        <div class="stat-label">إجمالي المقاعد المتاحة</div>
+                        <div class="stat-change up"><i class="fas fa-arrow-up"></i> 92% نسبة الإشغال</div>
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">عدد الرحلات حسب الخدمة</span>
+                        </div>
+                        <div style="position:relative;height:240px">
+                            <canvas id="tripsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">توزيع الركاب</span>
+                        </div>
+                        <div style="position:relative;height:200px;margin-bottom:12px">
+                            <canvas id="passengersChart"></canvas>
+                        </div>
+                        <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#475569">
+                            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:#2563eb"></span>أتوبيس 45%</span>
+                            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:#059669"></span>قطار 35%</span>
+                            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:#dc2626"></span>سيارة 20%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ PAGE: BUSES ═══ -->
+            <div class="page" id="page-buses">
+                <div class="section-title">خدمة الأتوبيسات</div>
+                <div class="section-sub">6 شركات — 36 محطة</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon green"><i class="fas fa-bus"></i></div><div class="stat-val">42</div><div class="stat-label">أتوبيس نشط</div></div>
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-map-marker-alt"></i></div><div class="stat-val">36</div><div class="stat-label">محطة أتوبيس</div></div>
+                    <div class="stat-card"><div class="stat-icon amber"><i class="fas fa-chair"></i></div><div class="stat-val">1,890</div><div class="stat-label">مقعد متاح يومياً</div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-star"></i></div><div class="stat-val">4.7</div><div class="stat-label">متوسط التقييم</div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">أعلى الرحلات حجزاً اليوم</span></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>الشركة</th><th>من</th><th>إلى</th><th>الموعد</th><th>المقاعد المتبقية</th><th>السعر</th><th>الحالة</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>جو باص</strong></td><td>القاهرة</td><td>الإسكندرية</td><td>٨:٠٠ ص</td><td>5 من 45</td><td>٣٢٠ ج.م</td><td><span class="badge badge-active">متاح</span></td></tr>
+                                <tr><td><strong>بلو باص</strong></td><td>القاهرة</td><td>الغردقة</td><td>٩:٣٠ ص</td><td>12 من 50</td><td>٢٨٠ ج.م</td><td><span class="badge badge-active">متاح</span></td></tr>
+                                <tr><td><strong>سوبر جيت</strong></td><td>القاهرة</td><td>شرم الشيخ</td><td>١١:٠٠ ص</td><td>2 من 40</td><td>١٥٠ ج.م</td><td><span class="badge badge-pending">قارب على الامتلاء</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ PAGE: TRAINS ═══ -->
+            <div class="page" id="page-trains">
+                <div class="section-title">خدمة القطارات</div>
+                <div class="section-sub">6 رحلات يومية — من رمسيس حتى أسوان</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-train"></i></div><div class="stat-val">6</div><div class="stat-label">رحلات يومية</div></div>
+                    <div class="stat-card"><div class="stat-icon green"><i class="fas fa-map-marker-alt"></i></div><div class="stat-val">61</div><div class="stat-label">محطة قطار</div></div>
+                    <div class="stat-card"><div class="stat-icon amber"><i class="fas fa-chair"></i></div><div class="stat-val">960</div><div class="stat-label">مقعد يومياً</div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-clock"></i></div><div class="stat-val">98%</div><div class="stat-label">دقة المواعيد</div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">جدول القطارات اليوم</span></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>القطار</th><th>النوع</th><th>الانطلاق</th><th>الوصول</th><th>المدة</th><th>المقاعد المتبقية</th><th>السعر</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>#٢٠٢٥ تالجو</strong></td><td>فاخر</td><td>٧:٠٠ ص</td><td>١٠:٠٠ ص</td><td>٣ ساعات</td><td>8 من 120</td><td>٢٥٠ ج.م</td></tr>
+                                <tr><td><strong>#٩٠١ VIP</strong></td><td>نفاث</td><td>٨:٤٥ ص</td><td>١٢:١٥ م</td><td>٣.٥ ساعة</td><td>15 من 150</td><td>١٨٠ ج.م</td></tr>
+                                <tr><td><strong>#١١٠٩</strong></td><td>مكيف</td><td>١٠:١٥ ص</td><td>٢:١٥ م</td><td>٤ ساعات</td><td>32 من 200</td><td>١٠٥ ج.م</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ PAGE: CARS ═══ -->
+            <div class="page" id="page-cars">
+                <div class="section-title">خدمة السيارات الملاكي</div>
+                <div class="section-sub">حجز سيارات خاصة مع سائقين معتمدين</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon green"><i class="fas fa-car"></i></div><div class="stat-val">68</div><div class="stat-label">سيارة متاحة الآن</div></div>
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-user-check"></i></div><div class="stat-val">156</div><div class="stat-label">سائق معتمد</div></div>
+                    <div class="stat-card"><div class="stat-icon amber"><i class="fas fa-route"></i></div><div class="stat-val">234</div><div class="stat-label">رحلة اليوم</div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-star"></i></div><div class="stat-val">4.9</div><div class="stat-label">متوسط تقييم السائقين</div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">أعلى السائقين تقييماً</span></div>
+                    <div class="driver-card">
+                        <div class="driver-av" style="background:#2563eb">أ</div>
+                        <div><div class="driver-name">أحمد محمد</div><div class="driver-meta">تويوتا كامري 2023 • 4 مقاعد</div></div>
+                        <div class="driver-rating"><i class="fas fa-star"></i> 4.98 • 342 رحلة</div>
+                    </div>
+                    <div class="driver-card">
+                        <div class="driver-av" style="background:#059669">م</div>
+                        <div><div class="driver-name">محمود علي</div><div class="driver-meta">هيونداي النترا 2022 • 4 مقاعد</div></div>
+                        <div class="driver-rating"><i class="fas fa-star"></i> 4.95 • 289 رحلة</div>
+                    </div>
+                    <div class="driver-card">
+                        <div class="driver-av" style="background:#d97706">س</div>
+                        <div><div class="driver-name">سارة أحمد</div><div class="driver-meta">كيا سيراتو 2024 • 4 مقاعد</div></div>
+                        <div class="driver-rating"><i class="fas fa-star"></i> 5.00 • 156 رحلة</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ PAGE: DRIVERS ═══ -->
+            <div class="page" id="page-drivers">
+                <div class="section-title">إدارة السائقين</div>
+                <div class="section-sub">156 سائق معتمد في النظام</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon green"><i class="fas fa-user-check"></i></div><div class="stat-val">156</div><div class="stat-label">سائق نشط</div></div>
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-clock"></i></div><div class="stat-val">68</div><div class="stat-label">متصل الآن</div></div>
+                    <div class="stat-card"><div class="stat-icon amber"><i class="fas fa-road"></i></div><div class="stat-val">1,842</div><div class="stat-label">رحلة مكتملة هذا الشهر</div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-star"></i></div><div class="stat-val">4.85</div><div class="stat-label">متوسط التقييم العام</div></div>
+                </div>
+
+                <div class="two-col">
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">أعلى السائقين دخلاً</span></div>
+                        <div class="driver-card">
+                            <div class="driver-av" style="background:#2563eb">أ</div>
+                            <div><div class="driver-name">أحمد محمد</div><div class="driver-meta">342 رحلة • 28,450 ج.م</div></div>
+                            <div class="driver-rating">المركز الأول</div>
+                        </div>
+                        <div class="driver-card">
+                            <div class="driver-av" style="background:#059669">م</div>
+                            <div><div class="driver-name">محمود علي</div><div class="driver-meta">289 رحلة • 24,120 ج.م</div></div>
+                            <div class="driver-rating">المركز الثاني</div>
+                        </div>
+                        <div class="driver-card">
+                            <div class="driver-av" style="background:#d97706">خ</div>
+                            <div><div class="driver-name">خالد إبراهيم</div><div class="driver-meta">267 رحلة • 22,890 ج.م</div></div>
+                            <div class="driver-rating">المركز الثالث</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">إحصائيات السائقين</span></div>
+                        <div style="position:relative;height:240px">
+                            <canvas id="driversChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ PAGE: TRIPS ═══ -->
+            <div class="page" id="page-trips">
+                <div class="section-title">الرحلات</div>
+                <div class="section-sub">متابعة كل الرحلات الحالية والسابقة</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon green"><i class="fas fa-play-circle"></i></div><div class="stat-val">47</div><div class="stat-label">رحلة نشطة الآن</div></div>
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-check-circle"></i></div><div class="stat-val">1,200</div><div class="stat-label">رحلة مكتملة اليوم</div></div>
+                    <div class="stat-card"><div class="stat-icon amber"><i class="fas fa-clock"></i></div><div class="stat-val">8 د</div><div class="stat-label">متوسط وقت الانتظار</div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-star"></i></div><div class="stat-val">4.8</div><div class="stat-label">متوسط التقييم</div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">آخر الرحلات</span></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>#</th><th>العميل</th><th>الخدمة</th><th>من</th><th>إلى</th><th>الوقت</th><th>السعر</th><th>الحالة</th></tr></thead>
+                            <tbody>
+                                <tr><td>#٤٤٢١</td><td>فاطمة إبراهيم</td><td>قطار</td><td>القاهرة</td><td>الإسكندرية</td><td>١٠:٢٠ ص</td><td>١٨٠ ج.م</td><td><span class="badge badge-active">مكتملة</span></td></tr>
+                                <tr><td>#٤٤٢٠</td><td>كريم الزناتي</td><td>سيارة</td><td>الجيزة</td><td>مطار القاهرة</td><td>٩:٤٥ ص</td><td>٢٤٠ ج.م</td><td><span class="badge badge-active">مكتملة</span></td></tr>
+                                <tr><td>#٤٤١٩</td><td>آية ماهر</td><td>أتوبيس</td><td>القاهرة</td><td>الغردقة</td><td>٩:٠٠ ص</td><td>٢٨٠ ج.م</td><td><span class="badge badge-pending">جارية</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════════════════
+         PAGE: TOP 100 CUSTOMERS
+    ═══════════════════════════════════════════ -->
+            <div class="page" id="page-customers">
+                <div class="section-title">🏆 أفضل ١٠٠ عميل</div>
+                <div class="section-sub" id="custSubtitle">مايو ٢٠٢٦ — مرتبين حسب عدد الرحلات والإنفاق</div>
+
+                <!-- Toolbar -->
+                <div class="cust-toolbar">
+                    <div class="cust-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="custSearch" placeholder="ابحث عن عميل بالاسم أو المدينة..." oninput="custRender()">
+                    </div>
+                    <select class="cust-month-sel" id="custMonth" onchange="custChangeMonth()">
+                        <option value="0">يناير ٢٠٢٦</option>
+                        <option value="1">فبراير ٢٠٢٦</option>
+                        <option value="2">مارس ٢٠٢٦</option>
+                        <option value="3">أبريل ٢٠٢٦</option>
+                        <option value="4" selected>مايو ٢٠٢٦</option>
+                    </select>
+                    <div class="cust-filter-wrap">
+                        <button class="cust-filter-btn active" onclick="custFilter('all',this)">الكل</button>
+                        <button class="cust-filter-btn" onclick="custFilter('bus',this)">أتوبيس</button>
+                        <button class="cust-filter-btn" onclick="custFilter('train',this)">قطار</button>
+                        <button class="cust-filter-btn" onclick="custFilter('car',this)">سيارة</button>
+                        <button class="cust-filter-btn" onclick="custFilter('mixed',this)">متعدد</button>
+                    </div>
+                </div>
+
+                <!-- Summary stats -->
+                <div class="cust-stats-row" id="custSummaryRow"></div>
+
+                <!-- Podium top 3 -->
+                <div class="card" style="margin-bottom:20px">
+                    <div class="card-header">
+                        <span class="card-title">منصة التكريم — المراكز الثلاثة الأولى</span>
+                    </div>
+                    <div class="cust-podium" id="custPodium"></div>
+                </div>
+
+                <!-- Main table -->
+                <div class="cust-table-card">
+                    <div class="cust-table-header">
+                        <div>
+                            <div class="cust-table-title">قائمة أفضل ١٠٠ عميل</div>
+                            <div class="cust-table-count" id="custTableCount"></div>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="cust-table">
+                            <thead>
+                                <tr>
+                                    <th onclick="custSort('rank')" id="th-rank">#<span class="sort-icon">↕</span></th>
+                                    <th>العميل</th>
+                                    <th onclick="custSort('trips')" id="th-trips">الرحلات<span class="sort-icon">↕</span></th>
+                                    <th onclick="custSort('spent')" id="th-spent">الإنفاق<span class="sort-icon">↕</span></th>
+                                    <th onclick="custSort('rating')" id="th-rating">التقييم<span class="sort-icon">↕</span></th>
+                                    <th>الخدمة الأكثر</th>
+                                    <th>المستوى</th>
+                                    <th>المدينة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="custTbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="cust-pagination" id="custPagination"></div>
+                </div>
+            </div>
+            <!-- END CUSTOMERS PAGE -->
+
+        </div>
+    </div>
+
+    <script>
+        /* ───────────────────────────────────────────
+        NAVIGATION
+        ─────────────────────────────────────────── */
+        function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        document.getElementById('page-' + id).classList.add('active');
+        event.currentTarget.classList.add('active');
+        if (id === 'customers') custRender();
+        }
+
+        /* ───────────────────────────────────────────
+        CHARTS (Overview & Drivers)
+        ─────────────────────────────────────────── */
+        window.addEventListener('DOMContentLoaded', () => {
+        new Chart(document.getElementById('tripsChart'), {
+        type: 'bar',
+        data: {
+        labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو'],
+        datasets: [
+        { label: 'أتوبيس', data: [420, 380, 460, 490, 562], backgroundColor: '#2563eb', borderRadius: 6 },
+        { label: 'قطار', data: [310, 290, 340, 370, 438], backgroundColor: '#059669', borderRadius: 6 },
+        { label: 'سيارة', data: [180, 200, 220, 240, 247], backgroundColor: '#dc2626', borderRadius: 6 }
+        ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { family: 'Cairo', size: 11 } } } }, scales: { x: { stacked: false, grid: { display: false } }, y: { grid: { color: '#f1f5f9' } } } }
+        });
+
+        new Chart(document.getElementById('passengersChart'), {
+        type: 'doughnut',
+        data: { labels: ['أتوبيس', 'قطار', 'سيارة'], datasets: [{ data: [45, 35, 20], backgroundColor: ['#2563eb', '#059669', '#dc2626'], borderWidth: 0, hoverOffset: 6 }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { display: false } } }
+        });
+
+        new Chart(document.getElementById('driversChart'), {
+        type: 'bar',
+        data: {
+        labels: ['أحمد', 'محمود', 'خالد', 'سمير', 'وليد'],
+        datasets: [{ label: 'رحلات', data: [342, 289, 267, 230, 198], backgroundColor: '#2563eb', borderRadius: 8 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: '#f1f5f9' } } } }
+        });
+        });
+
+        /* ───────────────────────────────────────────
+        CUSTOMERS DATA GENERATION
+        ─────────────────────────────────────────── */
+        const NAMES = [
+        'فاطمة إبراهيم', 'كريم الزناتي', 'آية ماهر', 'سيد عوض', 'لارا حاتم',
+        'مصطفى عمر', 'زينب منير', 'أحمد فتحي', 'نور الدين حسين', 'هدى سامي',
+        'رامي فاروق', 'داليا علي', 'سامر أحمد', 'منى حسين', 'ياسمين طارق',
+        'لمياء عدلي', 'طارق مجدي', 'سمر خالد', 'وائل نادر', 'إيمان رفعت',
+        'محمد سلام', 'نيرمين كمال', 'حسام جمال', 'شيماء عبدالله', 'ماجد وليد',
+        'دينا ممدوح', 'عمر يوسف', 'ريم الشرقاوي', 'علاء منصور', 'مروة صبري',
+        'باسم حمدي', 'نهى سعيد', 'أيمن راضي', 'سلمى وهبي', 'تامر رزق',
+        'ندى حلمي', 'يوسف ممدوح', 'أسماء جلال', 'محمد هاشم', 'سحر الديب',
+        'كريم صالح', 'دينا فاروق', 'عمرو البسيوني', 'هناء مصطفى', 'رضا غانم',
+        'لبنى حسن', 'مازن الجمال', 'شادي عطية', 'نادية كامل', 'طه عبدالرحمن',
+        'إسلام سليم', 'ولاء منصور', 'حسين زيدان', 'أميرة نبيل', 'سعيد البرعي',
+        'ميار أحمد', 'عصام حسانين', 'شروق علي', 'خالد الجوهري', 'إيناس محمود',
+        'أشرف عبدالله', 'رنا الصاوي', 'عادل خليل', 'منال عبدالعزيز', 'محمود حجازي',
+        'هبة الله', 'سالم الرشيد', 'أروى ممدوح', 'ياسر الزيات', 'مي عبدالحميد',
+        'رياض إسماعيل', 'غادة حسن', 'عمر المتولي', 'إسراء فتحي', 'عبدالله نور',
+        'مريم سلامة', 'وسام بدر', 'حنان زكي', 'بسمة الخولي', 'رؤوف الهواري',
+        'أنس السيد', 'نعيمة جلال', 'فريد حمدي', 'لميس عبدالله', 'صلاح مرسي',
+        'رحمة البنا', 'محسن الشرقاوي', 'سوسن رمضان', 'كمال فرغلي', 'آلاء رشدي',
+        'زياد الطاهر', 'نجلاء عثمان', 'توفيق حسانين', 'رانيا الجزار', 'حامد نافع',
+        'أميرة سلطان', 'مدحت إبراهيم', 'سناء عزيز', 'وحيد البدري', 'نادر شحاتة',
+        'صفاء الحلوجي', 'أحمد البكري', 'علا محمد', 'عبدالرحمن صقر', 'ليلى الشيمي'
+        ];
+
+        const CITIES = ['القاهرة', 'الإسكندرية', 'الجيزة', 'المنصورة', 'أسيوط', 'أسوان', 'الأقصر', 'طنطا', 'المنيا', 'الغردقة', 'شرم الشيخ', 'بورسعيد'];
+        const SERVICES = ['bus', 'train', 'car', 'mixed'];
+        const SVC_W = [0.4, 0.35, 0.15, 0.1];
+
+        function weightedService() {
+        const r = Math.random();
+        let acc = 0;
+        for (let i = 0; i < SVC_W.length; i++) {
+        acc += SVC_W[i];
+        if (r < acc) return SERVICES[i];
+        }
+        return 'bus';
+        }
+
+        function getTier(rank) {
+        if (rank <= 10) return { label: 'بلاتيني', cls: 'tier-platinum', icon: '⭐' };
+        if (rank <= 30) return { label: 'ذهبي', cls: 'tier-gold', icon: '🥇' };
+        if (rank <= 60) return { label: 'فضي', cls: 'tier-silver', icon: '🥈' };
+        return { label: 'برونزي', cls: 'tier-bronze', icon: '🥉' };
+        }
+
+        function getInitials(name) {
+        const parts = name.trim().split(' ');
+        return parts.length >= 2 ? parts[0][0] + parts[1][0] : parts[0][0];
+        }
+
+        const AV_COLORS = ['#2563eb', '#059669', '#d97706', '#7c3aed', '#dc2626', '#0891b2', '#b45309', '#9333ea', '#e11d48', '#16a34a'];
+
+        function generateMonthData(seed) {
+        const rng = (n) => { seed = (seed * 1664525 + 1013904223) & 0xffffffff; return Math.abs(seed) % n; };
+        return NAMES.slice(0, 100).map((name, i) => {
+        const baseTrips = Math.max(8, 70 - i + rng(20) - 10);
+        const trips = baseTrips;
+        const spent = Math.round(trips * (120 + rng(180)));
+        const rating = +(4.0 + (rng(100) / 100)).toFixed(2);
+        const svc = weightedService();
+        return {
+        rank: i + 1,
+        name,
+        initials: getInitials(name),
+        color: AV_COLORS[i % AV_COLORS.length],
+        trips,
+        spent,
+        rating: Math.min(5.0, rating),
+        service: svc,
+        city: CITIES[rng(CITIES.length)],
+        tier: getTier(i + 1)
+        };
+        });
+        }
+
+        const MONTH_SEEDS = [929384756, 182736450, 374856920, 648392017, 293847561];
+        const MONTH_LABELS = ['يناير ٢٠٢٦', 'فبراير ٢٠٢٦', 'مارس ٢٠٢٦', 'أبريل ٢٠٢٦', 'مايو ٢٠٢٦'];
+
+        let custData = generateMonthData(MONTH_SEEDS[4]);
+        let custFiltered = [...custData];
+        let custSortKey = 'rank';
+        let custSortDir = 1;
+        let custCurrentFilter = 'all';
+        let custPage = 1;
+        const CUST_PAGE_SIZE = 20;
+
+        function custChangeMonth() {
+        const m = +document.getElementById('custMonth').value;
+        custData = generateMonthData(MONTH_SEEDS[m]);
+        document.getElementById('custSubtitle').textContent = MONTH_LABELS[m] + ' — مرتبين حسب عدد الرحلات والإنفاق';
+        custPage = 1;
+        custRender();
+        }
+
+        function custFilter(f, btn) {
+        custCurrentFilter = f;
+        document.querySelectorAll('.cust-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        custPage = 1;
+        custRender();
+        }
+
+        function custSort(key) {
+        if (custSortKey === key) custSortDir *= -1;
+        else { custSortKey = key; custSortDir = -1; }
+        custPage = 1;
+        custRender();
+        }
+
+        function custRender() {
+        const q = (document.getElementById('custSearch').value || '').toLowerCase();
+        const svc = custCurrentFilter;
+
+        custFiltered = custData.filter(c => {
+        const matchQ = !q || c.name.includes(q) || c.city.includes(q);
+        const matchS = svc === 'all' || c.service === svc;
+        return matchQ && matchS;
+        });
+
+        custFiltered.sort((a, b) => {
+        let va = a[custSortKey], vb = b[custSortKey];
+        if (custSortKey === 'rank') { va = a.rank; vb = b.rank; return (va - vb); }
+        if (typeof va === 'string') return va.localeCompare(vb, 'ar') * custSortDir;
+        return (vb - va) * custSortDir;
+        });
+
+        renderSummary();
+        renderPodium();
+        renderTable();
+        renderPagination();
+        }
+
+        function renderSummary() {
+        const total = custFiltered.length;
+        const totalSpent = custFiltered.reduce((s, c) => s + c.spent, 0);
+        const totalTrips = custFiltered.reduce((s, c) => s + c.trips, 0);
+        const avgRating = total ? (custFiltered.reduce((s, c) => s + c.rating, 0) / total).toFixed(2) : 0;
+        document.getElementById('custSummaryRow').innerHTML = `
+        <div class="cust-mini-stat"><div class="val">${total}</div><div class="lbl">عميل في القائمة</div></div>
+        <div class="cust-mini-stat"><div class="val">${totalTrips.toLocaleString('ar-EG')}</div><div class="lbl">إجمالي الرحلات</div></div>
+        <div class="cust-mini-stat"><div class="val">${totalSpent.toLocaleString('ar-EG')} ج.م</div><div class="lbl">إجمالي الإنفاق</div></div>
+        <div class="cust-mini-stat"><div class="val">⭐ ${avgRating}</div><div class="lbl">متوسط التقييم</div></div>
+        `;
+        }
+
+        function renderPodium() {
+        const top3 = custFiltered.slice(0, 3);
+        if (!top3.length) { document.getElementById('custPodium').innerHTML = '<p style="color:var(--gray-400);font-size:13px;text-align:center;width:100%;padding:20px">لا توجد بيانات</p>'; return; }
+
+        const order = top3.length >= 3 ? [top3[1], top3[0], top3[2]] : top3.length === 2 ? [top3[1], top3[0]] : [top3[0]];
+        const heights = [150, 200, 120];
+        const bgColors = ['#e2e8f0', '#fef3c7', '#fde8d8'];
+        const medals = ['🥈', '🥇', '🥉'];
+        const origIndexes = order.map(c => top3.indexOf(c));
+
+        document.getElementById('custPodium').innerHTML = order.map((c, i) => `
+        <div class="pod-wrap">
+        <div class="pod-avatar" style="background:${c.color}">
+        ${i === 1 ? '<span class="pod-crown">👑</span>' : ''}
+        ${c.initials}
+        </div>
+        <div class="pod-name">${c.name}</div>
+        <div class="pod-spent">${c.spent.toLocaleString('ar-EG')} ج.م</div>
+        <div class="pod-trips">${c.trips} رحلة</div>
+        <div class="pod-block" style="height:${heights[i]}px;background:${bgColors[i]}">
+        <span class="pod-rank-badge">${medals[i]}</span>
+        </div>
+        </div>
+        `).join('');
+        }
+
+        const SVC_LABEL = { bus: 'أتوبيس', train: 'قطار', car: 'سيارة', mixed: 'متعدد' };
+        const SVC_CLS = { bus: 'svc-bus', train: 'svc-train', car: 'svc-car', mixed: 'svc-mixed' };
+
+        function renderTable() {
+        const start = (custPage - 1) * CUST_PAGE_SIZE;
+        const slice = custFiltered.slice(start, start + CUST_PAGE_SIZE);
+        const maxTrips = custFiltered[0]?.trips || 1;
+
+        document.getElementById('custTableCount').textContent =
+        `يعرض ${start + 1}–${Math.min(start + CUST_PAGE_SIZE, custFiltered.length)} من ${custFiltered.length} عميل`;
+
+        ['rank', 'trips', 'spent', 'rating'].forEach(k => {
+        const el = document.getElementById('th-' + k);
+        if (el) {
+        el.classList.toggle('sorted', custSortKey === k);
+        el.querySelector('.sort-icon').textContent = custSortKey === k ? (custSortDir > 0 ? '↑' : '↓') : '↕';
+        }
+        });
+
+        if (!slice.length) {
+        document.getElementById('custTbody').innerHTML = `<tr><td colspan="8" class="no-results"><i class="fas fa-search" style="font-size:24px;color:var(--gray-200);display:block;margin-bottom:8px"></i>لا توجد نتائج مطابقة</td></tr>`;
+        return;
+        }
+
+        document.getElementById('custTbody').innerHTML = slice.map((c, idx) => {
+        const globalRank = start + idx + 1;
+        const pct = Math.round((c.trips / maxTrips) * 100);
+        const rankCls = globalRank <= 3 ? 'top3' : '';
+        return `
+        <tr>
+        <td><span class="cust-rank-num ${rankCls}">${c.rank}</span></td>
+        <td>
+        <div class="cust-name-cell">
+        <div class="cust-av-sm" style="background:${c.color}">${c.initials}</div>
+        <div>
+        <div class="cust-name-text">${c.name}</div>
+        <div class="cust-city-text"><i class="fas fa-map-marker-alt" style="font-size:10px"></i> ${c.city}</div>
+        </div>
+        </div>
+        </td>
+        <td>
+        <div class="trips-bar">
+        <span class="trips-num">${c.trips}</span>
+        <div class="trips-bar-track"><div class="trips-bar-fill" style="width:${pct}%;background:${c.color}"></div></div>
+        </div>
+        </td>
+        <td><span class="spent-val">${c.spent.toLocaleString('ar-EG')} ج.م</span></td>
+        <td><span class="rating-val"><i class="fas fa-star"></i> ${c.rating.toFixed(2)}</span></td>
+        <td><span class="svc-badge ${SVC_CLS[c.service]}">${SVC_LABEL[c.service]}</span></td>
+        <td><span class="tier-badge ${c.tier.cls}">${c.tier.icon} ${c.tier.label}</span></td>
+        <td style="color:var(--gray-600);font-size:12px">${c.city}</td>
+        </tr>`;
+        }).join('');
+        }
+
+        function renderPagination() {
+        const total = custFiltered.length;
+        const pages = Math.ceil(total / CUST_PAGE_SIZE);
+        if (pages <= 1) { document.getElementById('custPagination').innerHTML = ''; return; }
+
+        let btns = '';
+        const maxVisible = 7;
+        let start = Math.max(1, custPage - 3);
+        let end = Math.min(pages, start + maxVisible - 1);
+        if (end - start < maxVisible - 1) start = Math.max(1, end - maxVisible + 1);
+
+        for (let p = start; p <= end; p++) {
+        btns += `<button class="cust-page-btn${p === custPage ? ' active' : ''}" onclick="custGoPage(${p})">${p}</button>`;
+        }
+
+        document.getElementById('custPagination').innerHTML = `
+        <div class="cust-page-info">صفحة ${custPage} من ${pages}</div>
+        <div class="cust-page-btns">
+        <button class="cust-page-btn" onclick="custGoPage(${custPage - 1})" ${custPage === 1 ? 'disabled' : ''}><i class="fas fa-chevron-right"></i></button>
+        ${btns}
+        <button class="cust-page-btn" onclick="custGoPage(${custPage + 1})" ${custPage === pages ? 'disabled' : ''}><i class="fas fa-chevron-left"></i></button>
+        </div>`;
+        }
+
+        function custGoPage(p) {
+        const pages = Math.ceil(custFiltered.length / CUST_PAGE_SIZE);
+        if (p < 1 || p > pages) return;
+        custPage = p;
+        renderTable();
+        renderPagination();
+        document.getElementById('page-customers').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
